@@ -2,7 +2,8 @@ import os
 from plato.v2 import AsyncPlato, Env
 from dotenv import load_dotenv
 import asyncio
-
+from datagen_client import DatagenSession
+from helpers import extract_json_from_datagen_response
 
 load_dotenv(dotenv_path=".env")
 
@@ -28,6 +29,28 @@ async def main():
 
     await session.close()
     await client.close()
+
+
+async def run_datagen_session():
+    """
+    Datagensessions are an agent API that is connected to the database.
+    You can use it to understand the structure of the database or to create data in the database.
+
+    Calling stop will snapshot the enviornment and return the artifact id.
+
+    The artifact_id can be used to spin up instances from that starting point.
+    """
+
+    async with DatagenSession(simulator_name="espocrm", artifact_id="56f85a14-8e82-4053-a7df-8490c31a14e3") as session:
+      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the database", timeout=120)
+      schema = extract_json_from_datagen_response(events)
+      print(f"Schema: {schema}")
+
+      await session.send_and_wait("Create a user named John Doe", timeout=120)
+
+
+      artifact_id = await session.stop()
+      print(f"Artifact ID: {artifact_id}")
 
 
 async def run_chonos_session():
