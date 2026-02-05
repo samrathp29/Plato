@@ -4,10 +4,12 @@ from dotenv import load_dotenv
 import asyncio
 from datagen_client import DatagenSession, DatagenEnvSpec
 from helpers import extract_json_from_datagen_response
+from plato.v2.async_ import AsyncChronos
 
 load_dotenv(dotenv_path=".env")
 
 PLATO_API_KEY = os.getenv("PLATO_API_KEY")
+ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 
 async def main():
     client = AsyncPlato(api_key=PLATO_API_KEY)
@@ -58,9 +60,42 @@ async def run_datagen_session():
       print(f"Artifact ID: {artifact_id}")
 
 
-async def run_chonos_session():
-  pass
+async def run_chonos_session(prompt: str):
+  async with AsyncChronos(api_key=PLATO_API_KEY) as chronos:
+    session = await chronos.launch(
+      world_package="plato-world-cua-benchmark",
+      world_config={
+        "envs": [
+          {
+            "type": "artifact",
+            "artifact_id": "56f85a14-8e82-4053-a7df-8490c31a14e3",
+            "alias": "espocrm"
+          },
+          {
+            "type": "artifact",
+            "artifact_id": "1b642f11-10a5-44cd-8b3f-cd5dbe7108de",
+            "alias": "mattermost"
+          },
+        ],
+        "instruction": prompt,
+        "agent": {
+          "image": "computer-use:latest",
+          "config": {
+            "model_name": "anthropic/claude-sonnet-4-5",
+            "use_extension_recorder": False
+          }
+        },
+        "login_flow": True,
+        "plato_api_key": PLATO_API_KEY,
+        "anthropic_api_key": ANTHROPIC_API_KEY,
+      }
+    )
+
+    await session.wait_until_complete()
+
+    await session.close()
+    await chronos.close()
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(run_chonos_session("Send a message in the general channel on mattermost about the top opportunities from the last 4 weeks in espocrm"))

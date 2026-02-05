@@ -995,7 +995,7 @@ wheels = [
 
 [[package]]
 name = "plato-sdk-v2"
-version = "2.8.8"
+version = "2.10.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiohttp" },
@@ -1019,9 +1019,9 @@ dependencies = [
     { name = "tomli" },
     { name = "typer" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1f/1d/68abe0d538a4a3c13e4ef33b63ed4ae382c57553d450b9920cfb751fa5b4/plato_sdk_v2-2.8.8.tar.gz", hash = "sha256:e8f3b31ef8c305752d64f5ba5231f1ca45a55ae1e24667db0fdbe0fa7a639f63", size = 817176, upload_time = "2026-02-03T00:53:24.781Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/f8/a9/a57f5885b049c9a5824a1f0bd925746e433aaebb34d2d282535d9e8360d3/plato_sdk_v2-2.10.4.tar.gz", hash = "sha256:942bbf242a77041ffc9507f2f332f77fbd418302a8f44201bbe1230434684b33", size = 824517, upload_time = "2026-02-05T19:14:37.059Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/02/ee/c71aba76284addc7312bce94db5d17fc993f22a2c9c54f51a8fb93802311/plato_sdk_v2-2.8.8-py3-none-any.whl", hash = "sha256:d8d6aa14c149db2c97d582e8ee5df1cc869ebc64d0a612b27f6f6a3be55b461b", size = 868483, upload_time = "2026-02-03T00:53:23.324Z" },
+    { url = "https://files.pythonhosted.org/packages/55/f5/bf6a7e6649cf2e73bf3ebf92ead31f6d30ddb74215dfdb04980cf7a0f33e/plato_sdk_v2-2.10.4-py3-none-any.whl", hash = "sha256:24297600e56909936f46a111526e9f5c172f3c95a228fafd78e56838aeaa7552", size = 869942, upload_time = "2026-02-05T19:14:35.665Z" },
 ]
 
 [[package]]
@@ -1035,7 +1035,7 @@ dependencies = [
 
 [package.metadata]
 requires-dist = [
-    { name = "plato-sdk-v2", specifier = ">=2.8.8" },
+    { name = "plato-sdk-v2", specifier = ">=2.10.4" },
     { name = "python-dotenv", specifier = ">=1.2.1" },
 ]
 
