@@ -2,7 +2,7 @@ import os
 from plato.v2 import AsyncPlato, Env
 from dotenv import load_dotenv
 import asyncio
-from datagen_client import DatagenSession
+from datagen_client import DatagenSession, DatagenEnvSpec
 from helpers import extract_json_from_datagen_response
 
 load_dotenv(dotenv_path=".env")
@@ -41,12 +41,17 @@ async def run_datagen_session():
     The artifact_id can be used to spin up instances from that starting point.
     """
 
-    async with DatagenSession(simulator_name="espocrm", artifact_id="56f85a14-8e82-4053-a7df-8490c31a14e3") as session:
-      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the database", timeout=120)
+    envs = [
+      DatagenEnvSpec(simulator="espocrm", artifact_id="56f85a14-8e82-4053-a7df-8490c31a14e3"),
+      DatagenEnvSpec(simulator="mattermost", artifact_id="1b642f11-10a5-44cd-8b3f-cd5dbe7108de"),
+    ]
+
+    async with DatagenSession(envs=envs) as session:
+      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the espocrm database", timeout=120)
       schema = extract_json_from_datagen_response(events)
       print(f"Schema: {schema}")
 
-      await session.send_and_wait("Create a user named John Doe", timeout=120)
+      await session.send_and_wait("Create a user named John Doe in the espocrm database and a user on mattermost with the same name/email", timeout=120)
 
 
       artifact_id = await session.stop()
