@@ -16,6 +16,36 @@ Usage:
     async with DatagenSession("espocrm") as session:
         await session.send_and_wait("Create a user named John Doe")
         artifact_id = await session.stop()
+
+    # Multi-env end-to-end flow
+    from datagen_client import DatagenEnvSpec
+    envs = [
+        DatagenEnvSpec(simulator="invoiceninja"),
+        DatagenEnvSpec(simulator="dolibarr"),
+    ]
+    async with DatagenSession(envs=envs) as session:
+        await session.send_and_wait("Create clients in invoiceninja and prospects in dolibarr")
+        artifact_ids = await session.stop()
+
+    # Restore from previous session artifacts (single env)
+    async with DatagenSession("espocrm", artifact_id=artifact_id) as session:
+        await session.send_and_wait("Verify previous data still exists")
+        await session.stop()
+
+    # Restore from previous session artifacts (multi env)
+    restored_envs = [
+        DatagenEnvSpec(simulator="invoiceninja", artifact_id=artifact_ids["invoiceninja"]),
+        DatagenEnvSpec(simulator="dolibarr", artifact_id=artifact_ids["dolibarr"]),
+    ]
+    async with DatagenSession(envs=restored_envs) as session:
+        await session.send_and_wait("Verify multi-env data still exists")
+        await session.stop()
+
+    # Fetch schema (full table metadata)
+    async with DatagenSession("espocrm") as session:
+        schema = await session.get_schema()
+        env_schema = await session.get_schema(env_alias="espocrm")
+        await session.stop()
 """
 
 import asyncio
@@ -280,12 +310,16 @@ class DatagenClient:
         """Get environment mutations for a session."""
         return await self._query("datagen.getEnvironmentMutations", {"sessionId": session_id})
 
-    async def get_schema(self, session_id: str) -> dict:
+    async def get_schema(self, session_id: str, env_alias: Optional[str] = None) -> dict:
         """Get the database schema for a session.
 
-        Returns schema with tables, columns, and foreign key relationships.
+        Returns full JSON schemas for tables stored in datagen. For multi-env
+        sessions, this includes per-env schemas unless env_alias is provided.
         """
-        return await self._query("datagen.getSchema", {"sessionId": session_id})
+        input_data: dict[str, Any] = {"sessionId": session_id}
+        if env_alias:
+            input_data["envAlias"] = env_alias
+        return await self._query("datagen.getSchema", input_data)
 
     # ==================== Messaging Endpoints ====================
 
@@ -414,6 +448,21 @@ class DatagenSession:
         async with DatagenSession(envs=envs) as session:
             await session.send_and_wait("Create test data for both sims")
             artifact_ids = await session.stop()
+
+        # Restore from previous multi-env artifacts
+        restored_envs = [
+            DatagenEnvSpec(simulator="invoiceninja", artifact_id=artifact_ids["invoiceninja"]),
+            DatagenEnvSpec(simulator="dolibarr", artifact_id=artifact_ids["dolibarr"]),
+        ]
+        async with DatagenSession(envs=restored_envs) as session:
+            await session.send_and_wait("Verify data still exists")
+            await session.stop()
+
+        # Fetch schema (full table metadata)
+        async with DatagenSession("espocrm") as session:
+            schema = await session.get_schema()
+            env_schema = await session.get_schema(env_alias="espocrm")
+            await session.stop()
     """
 
     def __init__(
@@ -676,14 +725,14 @@ class DatagenSession:
             raise RuntimeError("Session not initialized.")
         return await self._client.get_environment_mutations(self._session_id)
 
-    async def get_schema(self) -> dict:
+    async def get_schema(self, env_alias: Optional[str] = None) -> dict:
         """Get the database schema for this session.
 
-        Returns schema with tables, columns, and foreign key relationships.
+        Returns full JSON schemas for tables stored in datagen.
         """
         if not self._client or not self._session_id:
             raise RuntimeError("Session not initialized.")
-        return await self._client.get_schema(self._session_id)
+        return await self._client.get_schema(self._session_id, env_alias=env_alias)
 
     @staticmethod
     def _default_event_handler(event: dict) -> None:
