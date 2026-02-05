@@ -49,11 +49,11 @@ async def run_datagen_session():
     ]
 
     async with DatagenSession(envs=envs) as session:
-      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the espocrm database", timeout=120)
+      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the espocrm database", timeout=900)
       schema = extract_json_from_datagen_response(events)
       print(f"Schema: {schema}")
 
-      await session.send_and_wait("Create a user named John Doe in the espocrm database and a user on mattermost with the same name/email", timeout=120)
+      await session.send_and_wait("Create a user named John Doe in the espocrm database and a user on mattermost with the same name/email", timeout=900)
 
 
       artifact_id = await session.stop()
@@ -112,4 +112,5 @@ async def run_chonos_session(prompt: str):
 
 
 if __name__ == "__main__":
-    asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
+    # asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
+    asyncio.run(run_datagen_session())
