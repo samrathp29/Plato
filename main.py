@@ -82,16 +82,29 @@ async def run_chonos_session(prompt: str):
           "image": "computer-use:latest",
           "config": {
             "model_name": "anthropic/claude-sonnet-4-5",
-            "use_extension_recorder": False
+            "use_extension_recorder": False,
+            "anthropic_api_key": ANTHROPIC_API_KEY,
           }
         },
         "login_flow": True,
         "plato_api_key": PLATO_API_KEY,
-        "anthropic_api_key": ANTHROPIC_API_KEY,
+        "max_turns": 100,
       }
     )
 
     await session.wait_until_complete()
+
+    logs = await session.get_logs()
+
+    # find the last OtelLog where 'gen_ai.operation.name': 'chat'
+    chat_logs = [
+        log for log in logs.logs
+        if log.attributes and log.attributes.get('gen_ai.operation.name') == 'chat'
+    ]
+    last_chat_message = chat_logs[-1] if chat_logs else None
+
+    print(f"Last chat message: {last_chat_message.attributes.get('gen_ai.output.messages')}")
+
 
     await session.close()
     await chronos.close()
