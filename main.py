@@ -96,12 +96,13 @@ async def run_chonos_session(prompt: str):
 
     logs = await session.get_logs()
 
-    # find the last OtelLog where 'gen_ai.operation.name': 'chat'
     chat_logs = [
         log for log in logs.logs
         if log.attributes and log.attributes.get('gen_ai.operation.name') == 'chat'
     ]
     last_chat_message = chat_logs[-1] if chat_logs else None
+
+    # this is where you can extract json from the output and compare to the expected answer
 
     print(f"Last chat message: {last_chat_message.attributes.get('gen_ai.output.messages')}")
 
@@ -111,4 +112,4 @@ async def run_chonos_session(prompt: str):
 
 
 if __name__ == "__main__":
-    asyncio.run(run_chonos_session("Send a message in the general channel on mattermost about the top opportunities from the last 4 weeks in espocrm"))
+    asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
