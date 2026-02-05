@@ -23,7 +23,7 @@ import json
 import os
 import time
 from dataclasses import dataclass
-from typing import Any, Callable, Optional
+from typing import Any, Callable, Optional, Sequence
 from urllib.parse import quote
 
 import httpx
@@ -66,6 +66,31 @@ class DatagenConfig:
             user_name=os.getenv("DATAGEN_USER_NAME"),
             org_id=int(os.getenv("DATAGEN_ORG_ID", "0")) if os.getenv("DATAGEN_ORG_ID") else None,
         )
+
+
+@dataclass
+class DatagenEnvSpec:
+    """Multi-env configuration for datagen.init."""
+    simulator: str
+    artifact_id: Optional[str] = None
+    dataset: str = "base"
+    alias: Optional[str] = None
+    has_images: Optional[bool] = None
+    db_config_override: Optional[dict[str, Any]] = None
+
+    def to_payload(self) -> dict[str, Any]:
+        payload: dict[str, Any] = {
+            "simulator": self.simulator,
+            "artifact_id": self.artifact_id,
+            "dataset": self.dataset,
+        }
+        if self.alias:
+            payload["alias"] = self.alias
+        if self.has_images is not None:
+            payload["has_images"] = self.has_images
+        if self.db_config_override:
+            payload["db_config_override"] = self.db_config_override
+        return payload
 
 
 class DatagenClient:
@@ -112,6 +137,21 @@ class DatagenClient:
             await self._client.aclose()
             self._client = None
 
+    def _unwrap_trpc(self, data: Any) -> Any:
+        """Normalize tRPC responses (batched or single)."""
+        if isinstance(data, list):
+            if not data:
+                raise Exception("API Error: Empty batched response")
+            data = data[0]
+
+        if "error" in data:
+            raise Exception(f"API Error: {data['error']['message']}")
+
+        if "result" not in data:
+            raise Exception("API Error: Missing result in response")
+
+        return data["result"]["data"]["json"]
+
     async def _query(self, procedure: str, input_data: Optional[dict] = None) -> Any:
         """Call a tRPC query endpoint (GET)."""
         url = f"{self.base_url}/{procedure}"
@@ -123,25 +163,17 @@ class DatagenClient:
         resp = await self.client.get(url)
         resp.raise_for_status()
 
-        data = resp.json()
-        if "error" in data:
-            raise Exception(f"API Error: {data['error']['message']}")
-
-        return data["result"]["data"]["json"]
+        return self._unwrap_trpc(resp.json())
 
     async def _mutation(self, procedure: str, input_data: dict) -> Any:
         """Call a tRPC mutation endpoint (POST)."""
         resp = await self.client.post(
-            f"{self.base_url}/{procedure}",
-            json={"json": input_data}
+            f"{self.base_url}/{procedure}?batch=1",
+            json={"0": {"json": input_data}}
         )
         resp.raise_for_status()
 
-        data = resp.json()
-        if "error" in data:
-            raise Exception(f"API Error: {data['error']['message']}")
-
-        return data["result"]["data"]["json"]
+        return self._unwrap_trpc(resp.json())
 
     # ==================== Simulator Endpoints ====================
 
@@ -184,6 +216,26 @@ class DatagenClient:
             "db_user": db_user,
             "db_password": db_password,
             "db_database": db_database,
+        })
+
+    async def init_session_multi(
+        self,
+        envs: Sequence[DatagenEnvSpec | dict[str, Any]],
+        enable_checkpointing: bool = True,
+        has_images: bool = False,
+    ) -> dict:
+        """Initialize a new multi-env datagen session."""
+        payload_envs: list[dict[str, Any]] = []
+        for env in envs:
+            if isinstance(env, DatagenEnvSpec):
+                payload_envs.append(env.to_payload())
+            else:
+                payload_envs.append(env)
+
+        return await self._mutation("datagen.init", {
+            "envs": payload_envs,
+            "enableCheckpointing": enable_checkpointing,
+            "has_images": has_images,
         })
 
     async def get_environment_status(self, session_id: str) -> dict:
@@ -274,7 +326,7 @@ class DatagenClient:
         print(f"  Started run: {run_id}")
 
         start_time = time.monotonic()
-        last_event_id = 0
+        last_event_id: Optional[int] = None
         all_events = []
 
         while True:
@@ -319,7 +371,10 @@ class DatagenClient:
                 all_events.append(event)
                 event_id = event.get("eventId")
                 if event_id is not None:
-                    last_event_id = max(last_event_id, event_id)
+                    if last_event_id is None:
+                        last_event_id = event_id
+                    else:
+                        last_event_id = max(last_event_id, event_id)
 
                 if on_event:
                     on_event(event)
@@ -341,33 +396,52 @@ class DatagenSession:
     Handles the full lifecycle: create session, send messages, stop and get artifact.
 
     Usage:
-        # Start from latest version
+        # Start from latest version (single simulator)
         async with DatagenSession("espocrm") as session:
             events = await session.send_and_wait("Create test data...")
             artifact_id = await session.stop()
 
-        # Start from a specific artifact
+        # Start from a specific artifact (single simulator)
         async with DatagenSession("espocrm", artifact_id="abc123") as session:
             events = await session.send_and_wait("Create test data...")
             artifact_id = await session.stop()
+
+        # Start with multiple simulators
+        envs = [
+            DatagenEnvSpec(simulator="invoiceninja"),
+            DatagenEnvSpec(simulator="dolibarr"),
+        ]
+        async with DatagenSession(envs=envs) as session:
+            await session.send_and_wait("Create test data for both sims")
+            artifact_ids = await session.stop()
     """
 
     def __init__(
         self,
-        simulator_name: str,
+        simulator_name: Optional[str] = None,
         config: Optional[DatagenConfig] = None,
         on_event: Optional[Callable[[dict], None]] = None,
         artifact_id: Optional[str] = None,
+        envs: Optional[Sequence[DatagenEnvSpec | dict[str, Any]]] = None,
+        enable_checkpointing: bool = True,
+        has_images: bool = False,
     ):
+        if not simulator_name and not envs:
+            raise ValueError("Provide simulator_name or envs")
+
         self.simulator_name = simulator_name
         self.config = config or DatagenConfig.from_env()
         self.on_event = on_event or self._default_event_handler
         self._initial_artifact_id = artifact_id
+        self._envs = envs
+        self._enable_checkpointing = enable_checkpointing
+        self._has_images = has_images
 
         self._client: Optional[DatagenClient] = None
         self._session_id: Optional[str] = None
         self._simulator_id: Optional[int] = None
         self._artifact_id: Optional[str] = None
+        self._artifact_ids: Optional[dict[str, str]] = None
         self._session_info: Optional[dict] = None
 
     @property
@@ -380,6 +454,10 @@ class DatagenSession:
         """Get the artifact ID (available after stop())."""
         return self._artifact_id
 
+    @property
+    def artifact_ids(self) -> Optional[dict[str, str]]:
+        """Get multi-env artifact IDs (available after stop())."""
+        return self._artifact_ids
     @property
     def session_info(self) -> Optional[dict]:
         """Get the full session info dict."""
@@ -407,65 +485,69 @@ class DatagenSession:
 
     async def _create_session(self) -> dict:
         """Create a new datagen session with full setup."""
-        print(f"Creating datagen session for {self.simulator_name}...")
+        label = self.simulator_name or "multi-env session"
+        print(f"Creating datagen session for {label}...")
 
-        # 1. Find the simulator
+        # Normalize envs
+        if self._envs:
+            env_specs: list[DatagenEnvSpec] = []
+            for env in self._envs:
+                if isinstance(env, DatagenEnvSpec):
+                    env_specs.append(env)
+                else:
+                    env_specs.append(DatagenEnvSpec(**env))
+        else:
+            env_specs = [
+                DatagenEnvSpec(
+                    simulator=self.simulator_name or "",
+                    artifact_id=self._initial_artifact_id,
+                )
+            ]
+
+        # 1. Validate simulators
         print("  Listing simulators...")
         simulators = await self._client.list_simulators()
+        simulator_lookup = {sim.get("name"): sim for sim in simulators}
 
-        simulator = None
-        for sim in simulators:
-            if sim.get("name") == self.simulator_name:
-                simulator = sim
-                break
+        for env in env_specs:
+            if env.simulator not in simulator_lookup:
+                available = [s.get("name") for s in simulators]
+                raise ValueError(
+                    f"Simulator '{env.simulator}' not found. Available: {available}"
+                )
 
-        if not simulator:
-            available = [s.get("name") for s in simulators]
-            raise ValueError(
-                f"Simulator '{self.simulator_name}' not found. "
-                f"Available: {available}"
-            )
+        if self.simulator_name and self.simulator_name in simulator_lookup:
+            self._simulator_id = simulator_lookup[self.simulator_name].get("id")
 
-        self._simulator_id = simulator["id"]
-        print(f"  Found simulator: {self.simulator_name} (ID: {self._simulator_id})")
+        # 2. Resolve artifacts for each env
+        for env in env_specs:
+            if env.artifact_id:
+                print(f"  Using provided artifact for {env.simulator}: {env.artifact_id}")
+                continue
 
-        # 2. Get artifact_id (use provided one or look up latest version)
-        if self._initial_artifact_id:
-            artifact_id = self._initial_artifact_id
-            print(f"  Using provided artifact: {artifact_id}")
-        else:
-            print("  Getting versions...")
-            versions = await self._client.get_simulator_versions(self.simulator_name)
+            print(f"  Getting versions for {env.simulator}...")
+            versions = await self._client.get_simulator_versions(env.simulator)
             if not versions:
-                raise ValueError(f"No versions available for simulator '{self.simulator_name}'")
+                raise ValueError(
+                    f"No versions available for simulator '{env.simulator}'"
+                )
 
-            artifact_id = versions[0]["artifactId"]
-            print(f"  Using latest artifact: {artifact_id}")
+            env.artifact_id = versions[0]["artifactId"]
+            print(f"  Using latest artifact for {env.simulator}: {env.artifact_id}")
 
-        # 3. Get DB config
-        print("  Getting DB config...")
-        db_configs = await self._client.get_db_config(artifact_id)
-        db_config = db_configs[0] if db_configs else {}
-
-        # 4. Initialize session
+        # 3. Initialize session (multi-env API)
         print("  Initializing session...")
-        session = await self._client.init_session(
-            service=self.simulator_name,
-            simulator_id=self._simulator_id,
-            artifact_id=artifact_id,
-            db_type=db_config.get("dbType", "postgres"),
-            db_host=db_config.get("dbHost", "localhost"),
-            db_port=db_config.get("dbPort", 5432),
-            db_user=db_config.get("dbUser", "postgres"),
-            db_password=db_config.get("dbPassword", "password"),
-            db_database=db_config.get("dbDatabase", "postgres"),
+        session = await self._client.init_session_multi(
+            envs=env_specs,
+            enable_checkpointing=self._enable_checkpointing,
+            has_images=self._has_images,
         )
 
         self._session_id = session["sessionId"]
         self._session_info = session
         print(f"  Session created: {self._session_id}")
 
-        # 5. Wait for environment
+        # 4. Wait for environment
         print("  Waiting for environment to be ready...")
         await self._client.wait_for_environment_ready(self._session_id)
         print("  Environment ready!")
@@ -502,9 +584,9 @@ class DatagenSession:
         self,
         max_retries: int = 30,
         retry_delay: float = 5.0,
-    ) -> str:
+    ) -> str | dict[str, str]:
         """
-        Stop the session and get the final artifact ID.
+        Stop the session and get the final artifact ID(s).
 
         Polls for the finalArtifactId with retries since the webhook that sets
         it may not have completed by the time cleanup returns.
@@ -514,7 +596,8 @@ class DatagenSession:
             retry_delay: Seconds to wait between retries (default: 2.0)
 
         Returns:
-            The artifact_id for the generated data
+            For single-env sessions, the artifact_id for the generated data.
+            For multi-env sessions, a map of alias -> artifact_id.
 
         Raises:
             RuntimeError: If session not initialized or artifact_id not available after retries
@@ -525,33 +608,58 @@ class DatagenSession:
         print("  Stopping session...")
         await self._client.cleanup_session(self._session_id)
 
-        # Poll for finalArtifactId with retries (webhook may not have completed yet)
-        print("  Fetching final artifact ID...")
+        # Poll for final artifacts with retries (webhook may not have completed yet)
+        print("  Fetching final artifact ID(s)...")
         for attempt in range(1, max_retries + 1):
-            sessions = await self._client.get_sessions_by_ids([self._session_id])
-            if sessions:
-                session_data = sessions[0]
-                self._artifact_id = session_data.get("finalArtifactId")
-                if self._artifact_id:
+            past_sessions = await self._client.get_past_sessions(limit=200)
+            if isinstance(past_sessions, dict):
+                sessions = past_sessions.get("sessions", [])
+            else:
+                sessions = past_sessions
+            session_data = next(
+                (s for s in sessions if s.get("sessionId") == self._session_id),
+                None,
+            )
+
+            if session_data:
+                final_ids = session_data.get("finalArtifactIds") or {}
+                final_id = session_data.get("finalArtifactId")
+
+                if final_ids:
+                    self._artifact_ids = final_ids
+                    if len(final_ids) == 1:
+                        self._artifact_id = next(iter(final_ids.values()))
                     break
-                # Debug: show what fields are present on first attempt
+
+                if final_id:
+                    self._artifact_id = final_id
+                    break
+
                 if attempt == 1:
                     print(f"    DEBUG: Session keys: {list(session_data.keys())}")
-                    print(f"    DEBUG: finalArtifactId={session_data.get('finalArtifactId')}, artifactId={session_data.get('artifactId')}, status={session_data.get('status')}")
+                    print(
+                        "    DEBUG: "
+                        f"finalArtifactId={session_data.get('finalArtifactId')}, "
+                        f"finalArtifactIds={session_data.get('finalArtifactIds')}"
+                    )
 
             if attempt < max_retries:
                 print(f"    Artifact ID not ready, retrying ({attempt}/{max_retries})...")
                 await asyncio.sleep(retry_delay)
 
-        # Fallback to session_info.artifactId if finalArtifactId still not set
-        if not self._artifact_id:
-            self._artifact_id = self._session_info.get("artifactId") if self._session_info else None
+        # Fallback to session_info for single-env sessions
+        if not self._artifact_id and self._session_info:
+            self._artifact_id = self._session_info.get("artifactId")
 
-        if not self._artifact_id:
+        if not self._artifact_id and not self._artifact_ids:
             raise RuntimeError(
                 f"Failed to get artifact ID for session {self._session_id} after {max_retries} retries. "
                 f"The webhook may have failed or the session did not produce an artifact."
             )
+
+        if self._artifact_ids and len(self._artifact_ids) > 1:
+            print(f"  Session stopped. Artifact IDs: {self._artifact_ids}")
+            return self._artifact_ids
 
         print(f"  Session stopped. Artifact ID: {self._artifact_id}")
         return self._artifact_id
@@ -580,7 +688,7 @@ class DatagenSession:
     @staticmethod
     def _default_event_handler(event: dict) -> None:
         """Default event handler - prints key events."""
-        event_type = event.get("type", "unknown")
+        event_type = event.get("eventType") or event.get("type") or "unknown"
         content = event.get("content", "")
 
         if event_type == "text":
@@ -589,7 +697,7 @@ class DatagenSession:
                 content = content[:200] + "..."
             print(f"    Agent: {content}")
         elif event_type == "tool_call":
-            tool_data = event.get("toolData", {})
+            tool_data = event.get("data") or event.get("toolData") or {}
             tool = tool_data.get("tool", "unknown")
             print(f"    Tool: {tool}")
         elif event_type == "message_done":
