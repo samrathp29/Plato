@@ -49,11 +49,15 @@ async def run_datagen_session():
     ]
 
     async with DatagenSession(envs=envs) as session:
-      events = await session.send_and_wait("Give me a json object containing the schema of all the tables in the espocrm database", timeout=900)
-      schema = extract_json_from_datagen_response(events)
-      print(f"Schema: {schema}")
+      schemas = await session.get_schema()
+      print(f"Schemas: {schemas}")
 
       await session.send_and_wait("Create a user named John Doe in the espocrm database and a user on mattermost with the same name/email", timeout=900)
+
+      # get output
+      events = await session.send_and_wait("List all the users in the espocrm database")
+      output = extract_json_from_datagen_response(events)
+      print(f"Output: {output}")
 
 
       artifact_id = await session.stop()
@@ -79,7 +83,7 @@ async def run_chonos_session(prompt: str):
         ],
         "instruction": prompt,
         "agent": {
-          "image": "computer-use:latest",
+          "package": "computer-use:latest",
           "config": {
             "model_name": "anthropic/claude-sonnet-4-5",
             "use_extension_recorder": False,
