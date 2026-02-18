@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 import asyncio
 from datagen_client import DatagenSession, DatagenEnvSpec
 from helpers import extract_json_from_datagen_response
-from plato.v2.async_ import AsyncChronos
+from worlds_client import WorldsClient
 
 load_dotenv(dotenv_path=".env")
 
@@ -65,56 +65,43 @@ async def run_datagen_session():
 
 
 async def run_chonos_session(prompt: str):
-  async with AsyncChronos(api_key=PLATO_API_KEY) as chronos:
-    session = await chronos.launch(
-      world_package="plato-world-cua-benchmark",
-      world_config={
-        "envs": [
-          {
-            "type": "artifact",
-            "artifact_id": "56f85a14-8e82-4053-a7df-8490c31a14e3",
-            "alias": "espocrm"
-          },
-          {
-            "type": "artifact",
-            "artifact_id": "1b642f11-10a5-44cd-8b3f-cd5dbe7108de",
-            "alias": "mattermost"
-          },
-        ],
-        "instruction": prompt,
-        "agent": {
-          "package": "computer-use:latest",
-          "config": {
-            "model_name": "anthropic/claude-sonnet-4-5",
-            "use_extension_recorder": False,
-            "anthropic_api_key": ANTHROPIC_API_KEY,
-          }
-        },
-        "login_flow": True,
-        "plato_api_key": PLATO_API_KEY,
+  envs = [
+    {"type": "artifact", "artifact_id": "56f85a14-8e82-4053-a7df-8490c31a14e3", "alias": "espocrm"},
+    {"type": "artifact", "artifact_id": "1b642f11-10a5-44cd-8b3f-cd5dbe7108de", "alias": "mattermost"},
+  ]
+
+  async with WorldsClient(api_key=PLATO_API_KEY) as client:
+    print(f"Launching Chronos session ({len(envs)} envs)...")
+
+    launch_result = await client.launch(
+      envs=envs,
+      instruction=prompt,
+      agent_image="computer-use-agent:3.0.15",
+      agent_config={
+        "model_name": "anthropic/claude-sonnet-4-5",
         "max_turns": 100,
-      }
+      },
+      world_package="plato-world-cua-benchmark:3.0.15",
+      login_flow=True,
+      use_extension_recorder=False,
+      record_session=True,
     )
 
-    await session.wait_until_complete()
+    session_id = launch_result["session_id"]
+    print(f"Session launched: {session_id}")
 
-    logs = await session.get_logs()
+    try:
+      completion = await client.wait_for_completion(session_id, timeout=1800)
+      status = completion["status"]
+      print(f"Session finished: status={status}")
+    except TimeoutError:
+      print("Session timed out after 1800s")
+      status = "timeout"
 
-    chat_logs = [
-        log for log in logs.logs
-        if log.attributes and log.attributes.get('gen_ai.operation.name') == 'chat'
-    ]
-    last_chat_message = chat_logs[-1] if chat_logs else None
-
-    # this is where you can extract json from the output and compare to the expected answer
-
-    print(f"Last chat message: {last_chat_message.attributes.get('gen_ai.output.messages')}")
-
-
-    await session.close()
-    await chronos.close()
+    agent_output = await client.get_agent_output(session_id)
+    print(f"Agent output: {agent_output}")
 
 
 if __name__ == "__main__":
-    # asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
-    asyncio.run(run_datagen_session())
+    asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
+    # asyncio.run(run_datagen_session())

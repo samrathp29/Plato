@@ -5,6 +5,6 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "plato-sdk-v2>=2.11.2",
+    "plato-sdk-v2>=2.12.2",
     "python-dotenv>=1.2.1",
 ]
