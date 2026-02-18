@@ -76,7 +76,7 @@ async def run_chonos_session(prompt: str):
     launch_result = await client.launch(
       envs=envs,
       instruction=prompt,
-      agent_image="computer-use-agent:3.0.15",
+      agent_image="computer-use-agent:3.1.3",
       agent_config={
         "model_name": "anthropic/claude-sonnet-4-5",
         "max_turns": 100,
