@@ -142,7 +142,7 @@ class WorldsClient:
         self,
         envs: list[dict[str, Any]],
         instruction: str,
-        agent_image: str = "computer-use-agent:3.1.0",
+        agent_image: str = "computer-use-agent:3.2.0",
         agent_config: dict[str, Any] | None = None,
         world_package: str = "plato-world-cua-benchmark:3.0.15",
         runtime: dict[str, Any] | None = None,
@@ -165,7 +165,7 @@ class WorldsClient:
                   - {"type": "artifact", "artifact_id": "...", "alias": "..."}
                   - {"type": "simulator", "simulator": "...", "alias": "..."}
             instruction: The instruction/prompt for the agent (template/testcase generation)
-            agent_image: Agent Docker image (default: computer-use-agent:3.1.0)
+            agent_image: Agent Docker image (default: computer-use-agent:3.2.0)
             agent_config: Agent configuration dict (e.g., {"model_name": "anthropic/claude-opus-4-5"})
             world_package: World package name with version
             runtime: Optional VM runtime config dict, e.g. {"type": "vm", "vm": {"cpus": 2, "memory": 4096, "timeout": 3600}}
