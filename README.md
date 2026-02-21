@@ -20,12 +20,17 @@ uv sync
 # DATAGEN_USER_EMAIL=...
 # DATAGEN_PLATO_API_KEY=...
 
-# 3. Generate 4 new tasks, seed them in datagen, and execute a benchmark:
+# 3. Generate 1 task, seed it in datagen, and execute a benchmark:
 uv run python main.py
+
+# 4. Demonstrate true difficulty by running an EXPERT & CROSS_APP benchmark (4 tasks x 8 trials):
+uv run python run_expert_benchmark.py --trials 8 --concurrency 2
 ```
 
 Other available scripts for evaluation:
 ```bash
+# Evaluate the Standout CLI visualize dashboard for Expert Benchmark
+uv run python visualize_benchmark.py expert_benchmark_results.json
 # Run local offline validation of all 12 templates and 48 difficulties
 uv run python -c "from task_templates import TEMPLATE_REGISTRY; print(f'Loaded {len(TEMPLATE_REGISTRY)} templates.')"
 

@@ -99,9 +99,25 @@ def save_tasks(tasks: list[TaskInstance], directory: str = "task_catalog") -> No
     for task in tasks:
         filepath = path / f"{task.task_id}.json"
         filepath.write_text(json.dumps(task.to_dict(), indent=2))
-    # Also save an index file
-    index = [task.to_dict() for task in tasks]
-    (path / "_index.json").write_text(json.dumps(index, indent=2))
+        
+    # Merge with existing index to prevent overwriting
+    index_file = path / "_index.json"
+    existing_tasks = []
+    if index_file.exists():
+        try:
+            data = json.loads(index_file.read_text())
+            if isinstance(data, list):
+                existing_tasks = data
+        except json.JSONDecodeError:
+            pass
+
+    tasks_dict = {t.get("task_id"): t for t in existing_tasks if isinstance(t, dict) and "task_id" in t}
+    for task in tasks:
+        tasks_dict[task.task_id] = task.to_dict()
+        
+    merged_index = list(tasks_dict.values())
+    index_file.write_text(json.dumps(merged_index, indent=2))
+    
     print(f"Saved {len(tasks)} tasks to {directory}/")
 
 

@@ -6,8 +6,9 @@ from rich.table import Table
 from rich.panel import Panel
 from rich.text import Text
 from rich import box
+import sys
 
-def render_benchmark_visualization(results_file="benchmark_results.json"):
+def render_benchmark_visualization(results_file):
     console = Console()
     
     if not os.path.exists(results_file):
@@ -127,4 +128,5 @@ def render_benchmark_visualization(results_file="benchmark_results.json"):
     console.print(overall_table)
 
 if __name__ == "__main__":
-    render_benchmark_visualization()
+    file_path = sys.argv[1] if len(sys.argv) > 1 else "benchmark_results.json"
+    render_benchmark_visualization(file_path)
