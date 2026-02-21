@@ -1,0 +1,89 @@
+{
+  "task_id": "espocrm_highest_value_opportunity_easy_000100",
+  "template_id": "espocrm_highest_value_opportunity",
+  "difficulty": 1,
+  "difficulty_name": "EASY",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. What is the name of the opportunity with the highest amount? Return ONLY the opportunity name as plain text, nothing else.",
+  "expected_answer": "Summit Labs - Accounting Software Upgrade",
+  "answer_format": "string",
+  "datagen_commands": [
+    "Delete ALL existing Opportunity records from the EspoCRM database. Make sure no Opportunity records remain after this operation.",
+    "Please create the following test data for the CRM:\n\n## Task: Highest Value Opportunity\n\n## Context\nCreate accounts and opportunities in EspoCRM. Each opportunity must be linked to its specified account. Use the exact names and amounts provided.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - SaaS Migration Project\",\n    \"amount\": 7070000,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Load Balancing Solution\",\n    \"amount\": 10300000,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Training & Onboarding Program\",\n    \"amount\": 26565000,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Accounting Software Upgrade\",\n    \"amount\": 44070000,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Quality Assurance Framework\",\n    \"amount\": 22685000,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Workflow Automation Suite\",\n    \"amount\": 21640000,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Cloud Migration Project\",\n    \"amount\": 37830000,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Business Intelligence Dashboard\",\n    \"amount\": 37590000,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Beacon Ventures\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "4d5cffe8-0787-402d-bef0-7df9f43b0099"
+  },
+  "verification_type": "exact",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 100,
+    "params": {
+      "accounts": [
+        {
+          "name": "Summit Labs"
+        },
+        {
+          "name": "Beacon Ventures"
+        }
+      ],
+      "opportunities": [
+        {
+          "name": "Summit Labs - SaaS Migration Project",
+          "account": "Summit Labs",
+          "stage": "Needs Analysis",
+          "amount": 7070000
+        },
+        {
+          "name": "Summit Labs - Load Balancing Solution",
+          "account": "Summit Labs",
+          "stage": "Prospecting",
+          "amount": 10300000
+        },
+        {
+          "name": "Summit Labs - Training & Onboarding Program",
+          "account": "Summit Labs",
+          "stage": "Value Proposition",
+          "amount": 26565000
+        },
+        {
+          "name": "Summit Labs - Accounting Software Upgrade",
+          "account": "Summit Labs",
+          "stage": "Proposal/Price Quote",
+          "amount": 44070000
+        },
+        {
+          "name": "Summit Labs - Quality Assurance Framework",
+          "account": "Summit Labs",
+          "stage": "Negotiation/Review",
+          "amount": 22685000
+        },
+        {
+          "name": "Beacon Ventures - Workflow Automation Suite",
+          "account": "Beacon Ventures",
+          "stage": "Negotiation/Review",
+          "amount": 21640000
+        },
+        {
+          "name": "Beacon Ventures - Cloud Migration Project",
+          "account": "Beacon Ventures",
+          "stage": "Closed Lost",
+          "amount": 37830000
+        },
+        {
+          "name": "Beacon Ventures - Business Intelligence Dashboard",
+          "account": "Beacon Ventures",
+          "stage": "Closed Won",
+          "amount": 37590000
+        }
+      ],
+      "target_opportunity_name": "Summit Labs - Accounting Software Upgrade",
+      "target_amount": 44070000,
+      "target_account": "Summit Labs"
+    }
+  }
+}

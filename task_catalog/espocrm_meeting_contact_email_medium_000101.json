@@ -1,0 +1,237 @@
+{
+  "task_id": "espocrm_meeting_contact_email_medium_000101",
+  "template_id": "espocrm_meeting_contact_email",
+  "difficulty": 2,
+  "difficulty_name": "MEDIUM",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. Find the meeting called \"Technical Architecture Review\". Who is the contact attending that meeting? Return ONLY their email address as plain text.",
+  "expected_answer": "betty.young@innovate.io",
+  "answer_format": "string",
+  "datagen_commands": [
+    "Please create the following test data for the CRM:\n\n## Task: Meeting Contact Email\n\n## Context\nCreate accounts, contacts, and meetings with links.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Betty\",\n    \"lastName\": \"Young\",\n    \"emailAddress\": \"betty.young@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Daniel\",\n    \"lastName\": \"Wright\",\n    \"emailAddress\": \"daniel.wright@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"James\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"james.garcia@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Jones\",\n    \"emailAddress\": \"david.jones@futuretech.co\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Lee\",\n    \"emailAddress\": \"karen.lee@cloudnine.io\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Jennifer\",\n    \"lastName\": \"White\",\n    \"emailAddress\": \"jennifer.white@primesystems.org\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Nancy\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"nancy.martin@innovate.io\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Johnson\",\n    \"emailAddress\": \"matthew.johnson@techcorp.com\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Allen\",\n    \"emailAddress\": \"patricia.allen@techcorp.com\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Thompson\",\n    \"emailAddress\": \"sarah.thompson@cloudnine.io\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Smith\",\n    \"emailAddress\": \"anthony.smith@globalinc.net\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Scott\",\n    \"emailAddress\": \"barbara.scott@cloudnine.io\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Robinson\",\n    \"emailAddress\": \"richard.robinson@innovate.io\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Taylor\",\n    \"emailAddress\": \"steven.taylor@nexusgroup.com\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Helen\",\n    \"lastName\": \"King\",\n    \"emailAddress\": \"helen.king@cloudnine.io\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Emma\",\n    \"lastName\": \"Williams\",\n    \"emailAddress\": \"emma.williams@globalinc.net\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Technical Architecture Review\",\n    \"link_to_account\": \"Forge Group\",\n    \"link_to_contacts\": [\n      \"Betty Young\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Customer Success Check-in\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Emma Williams\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Contract Renewal Discussion\",\n    \"link_to_account\": \"Quartz Analytics\",\n    \"link_to_contacts\": [\n      \"Barbara Scott\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Incident Post-Mortem\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Matthew Johnson\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Budget Planning Session\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Helen King\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Q1 Strategy Review\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Jennifer White\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Sprint Retrospective\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Nancy Martin\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Compliance Review Meeting\",\n    \"link_to_account\": \"Quartz Analytics\",\n    \"link_to_contacts\": [\n      \"Barbara Scott\"\n    ]\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "bafaa921-6dcd-4666-8251-ecce2b1618ca"
+  },
+  "verification_type": "exact",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 101,
+    "params": {
+      "accounts": [
+        "Forge Group",
+        "Quartz Analytics",
+        "Nexus Systems",
+        "Synapse Labs"
+      ],
+      "contacts": [
+        {
+          "first_name": "Betty",
+          "last_name": "Young",
+          "email": "betty.young@innovate.io",
+          "account": "Forge Group"
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Wright",
+          "email": "daniel.wright@innovate.io",
+          "account": "Forge Group"
+        },
+        {
+          "first_name": "James",
+          "last_name": "Garcia",
+          "email": "james.garcia@innovate.io",
+          "account": "Forge Group"
+        },
+        {
+          "first_name": "David",
+          "last_name": "Jones",
+          "email": "david.jones@futuretech.co",
+          "account": "Forge Group"
+        },
+        {
+          "first_name": "Karen",
+          "last_name": "Lee",
+          "email": "karen.lee@cloudnine.io",
+          "account": "Quartz Analytics"
+        },
+        {
+          "first_name": "Jennifer",
+          "last_name": "White",
+          "email": "jennifer.white@primesystems.org",
+          "account": "Quartz Analytics"
+        },
+        {
+          "first_name": "Nancy",
+          "last_name": "Martin",
+          "email": "nancy.martin@innovate.io",
+          "account": "Quartz Analytics"
+        },
+        {
+          "first_name": "Matthew",
+          "last_name": "Johnson",
+          "email": "matthew.johnson@techcorp.com",
+          "account": "Quartz Analytics"
+        },
+        {
+          "first_name": "Patricia",
+          "last_name": "Allen",
+          "email": "patricia.allen@techcorp.com",
+          "account": "Nexus Systems"
+        },
+        {
+          "first_name": "Sarah",
+          "last_name": "Thompson",
+          "email": "sarah.thompson@cloudnine.io",
+          "account": "Nexus Systems"
+        },
+        {
+          "first_name": "Anthony",
+          "last_name": "Smith",
+          "email": "anthony.smith@globalinc.net",
+          "account": "Nexus Systems"
+        },
+        {
+          "first_name": "Barbara",
+          "last_name": "Scott",
+          "email": "barbara.scott@cloudnine.io",
+          "account": "Nexus Systems"
+        },
+        {
+          "first_name": "Richard",
+          "last_name": "Robinson",
+          "email": "richard.robinson@innovate.io",
+          "account": "Synapse Labs"
+        },
+        {
+          "first_name": "Steven",
+          "last_name": "Taylor",
+          "email": "steven.taylor@nexusgroup.com",
+          "account": "Synapse Labs"
+        },
+        {
+          "first_name": "Helen",
+          "last_name": "King",
+          "email": "helen.king@cloudnine.io",
+          "account": "Synapse Labs"
+        },
+        {
+          "first_name": "Emma",
+          "last_name": "Williams",
+          "email": "emma.williams@globalinc.net",
+          "account": "Synapse Labs"
+        }
+      ],
+      "meetings": [
+        {
+          "name": "Technical Architecture Review",
+          "account": "Forge Group",
+          "contacts": [
+            {
+              "first_name": "Betty",
+              "last_name": "Young",
+              "email": "betty.young@innovate.io",
+              "account": "Forge Group"
+            }
+          ]
+        },
+        {
+          "name": "Customer Success Check-in",
+          "account": "Nexus Systems",
+          "contacts": [
+            {
+              "first_name": "Emma",
+              "last_name": "Williams",
+              "email": "emma.williams@globalinc.net",
+              "account": "Synapse Labs"
+            }
+          ]
+        },
+        {
+          "name": "Contract Renewal Discussion",
+          "account": "Quartz Analytics",
+          "contacts": [
+            {
+              "first_name": "Barbara",
+              "last_name": "Scott",
+              "email": "barbara.scott@cloudnine.io",
+              "account": "Nexus Systems"
+            }
+          ]
+        },
+        {
+          "name": "Incident Post-Mortem",
+          "account": "Nexus Systems",
+          "contacts": [
+            {
+              "first_name": "Matthew",
+              "last_name": "Johnson",
+              "email": "matthew.johnson@techcorp.com",
+              "account": "Quartz Analytics"
+            }
+          ]
+        },
+        {
+          "name": "Budget Planning Session",
+          "account": "Nexus Systems",
+          "contacts": [
+            {
+              "first_name": "Helen",
+              "last_name": "King",
+              "email": "helen.king@cloudnine.io",
+              "account": "Synapse Labs"
+            }
+          ]
+        },
+        {
+          "name": "Q1 Strategy Review",
+          "account": "Nexus Systems",
+          "contacts": [
+            {
+              "first_name": "Jennifer",
+              "last_name": "White",
+              "email": "jennifer.white@primesystems.org",
+              "account": "Quartz Analytics"
+            }
+          ]
+        },
+        {
+          "name": "Sprint Retrospective",
+          "account": "Nexus Systems",
+          "contacts": [
+            {
+              "first_name": "Nancy",
+              "last_name": "Martin",
+              "email": "nancy.martin@innovate.io",
+              "account": "Quartz Analytics"
+            }
+          ]
+        },
+        {
+          "name": "Compliance Review Meeting",
+          "account": "Quartz Analytics",
+          "contacts": [
+            {
+              "first_name": "Barbara",
+              "last_name": "Scott",
+              "email": "barbara.scott@cloudnine.io",
+              "account": "Nexus Systems"
+            }
+          ]
+        }
+      ],
+      "target_account": "Forge Group",
+      "target_meeting": "Technical Architecture Review",
+      "target_contact": {
+        "first_name": "Betty",
+        "last_name": "Young",
+        "email": "betty.young@innovate.io",
+        "account": "Forge Group"
+      }
+    }
+  }
+}

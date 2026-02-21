@@ -1,0 +1,854 @@
+{
+  "results": [
+    {
+      "task": {
+        "task_id": "espocrm_highest_value_opportunity_easy_000100",
+        "template_id": "espocrm_highest_value_opportunity",
+        "difficulty": 1,
+        "difficulty_name": "EASY",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. What is the name of the opportunity with the highest amount? Return ONLY the opportunity name as plain text, nothing else.",
+        "expected_answer": "Summit Labs - Accounting Software Upgrade",
+        "answer_format": "string",
+        "datagen_commands": [
+          "Delete ALL existing Opportunity records from the EspoCRM database. Make sure no Opportunity records remain after this operation.",
+          "Please create the following test data for the CRM:\n\n## Task: Highest Value Opportunity\n\n## Context\nCreate accounts and opportunities in EspoCRM. Each opportunity must be linked to its specified account. Use the exact names and amounts provided.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - SaaS Migration Project\",\n    \"amount\": 7070000,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Load Balancing Solution\",\n    \"amount\": 10300000,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Training & Onboarding Program\",\n    \"amount\": 26565000,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Accounting Software Upgrade\",\n    \"amount\": 44070000,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Labs - Quality Assurance Framework\",\n    \"amount\": 22685000,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Labs\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Workflow Automation Suite\",\n    \"amount\": 21640000,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Cloud Migration Project\",\n    \"amount\": 37830000,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Beacon Ventures\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Beacon Ventures - Business Intelligence Dashboard\",\n    \"amount\": 37590000,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Beacon Ventures\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "4d5cffe8-0787-402d-bef0-7df9f43b0099"
+        },
+        "verification_type": "exact",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 100,
+          "params": {
+            "accounts": [
+              {
+                "name": "Summit Labs"
+              },
+              {
+                "name": "Beacon Ventures"
+              }
+            ],
+            "opportunities": [
+              {
+                "name": "Summit Labs - SaaS Migration Project",
+                "account": "Summit Labs",
+                "stage": "Needs Analysis",
+                "amount": 7070000
+              },
+              {
+                "name": "Summit Labs - Load Balancing Solution",
+                "account": "Summit Labs",
+                "stage": "Prospecting",
+                "amount": 10300000
+              },
+              {
+                "name": "Summit Labs - Training & Onboarding Program",
+                "account": "Summit Labs",
+                "stage": "Value Proposition",
+                "amount": 26565000
+              },
+              {
+                "name": "Summit Labs - Accounting Software Upgrade",
+                "account": "Summit Labs",
+                "stage": "Proposal/Price Quote",
+                "amount": 44070000
+              },
+              {
+                "name": "Summit Labs - Quality Assurance Framework",
+                "account": "Summit Labs",
+                "stage": "Negotiation/Review",
+                "amount": 22685000
+              },
+              {
+                "name": "Beacon Ventures - Workflow Automation Suite",
+                "account": "Beacon Ventures",
+                "stage": "Negotiation/Review",
+                "amount": 21640000
+              },
+              {
+                "name": "Beacon Ventures - Cloud Migration Project",
+                "account": "Beacon Ventures",
+                "stage": "Closed Lost",
+                "amount": 37830000
+              },
+              {
+                "name": "Beacon Ventures - Business Intelligence Dashboard",
+                "account": "Beacon Ventures",
+                "stage": "Closed Won",
+                "amount": 37590000
+              }
+            ],
+            "target_opportunity_name": "Summit Labs - Accounting Software Upgrade",
+            "target_amount": 44070000,
+            "target_account": "Summit Labs"
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_highest_value_opportunity_easy_000100",
+          "trial_index": 0,
+          "session_id": "f476e074-3df4-44f9-886f-0d65046a6c37",
+          "agent_output": "Perfect! I can now see the full details of the opportunity with the highest amount. The page clearly shows:\n\n**Name:** Summit Labs - Accounting Software Upgrade\n**Amount:** $44,070,000.00\n\nThis is confirmed as the opportunity with the highest amount. The full name is \"Summit Labs - Accounting Software Upgrade\".\n\nSummit Labs - Accounting Software Upgrade",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 162.1718314580212,
+          "error": null
+        }
+      ],
+      "num_trials": 1,
+      "num_passed": 1,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "pass_at_8": 1.0
+    },
+    {
+      "task": {
+        "task_id": "espocrm_meeting_contact_email_medium_000101",
+        "template_id": "espocrm_meeting_contact_email",
+        "difficulty": 2,
+        "difficulty_name": "MEDIUM",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. Find the meeting called \"Technical Architecture Review\". Who is the contact attending that meeting? Return ONLY their email address as plain text.",
+        "expected_answer": "betty.young@innovate.io",
+        "answer_format": "string",
+        "datagen_commands": [
+          "Please create the following test data for the CRM:\n\n## Task: Meeting Contact Email\n\n## Context\nCreate accounts, contacts, and meetings with links.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Betty\",\n    \"lastName\": \"Young\",\n    \"emailAddress\": \"betty.young@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Daniel\",\n    \"lastName\": \"Wright\",\n    \"emailAddress\": \"daniel.wright@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"James\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"james.garcia@innovate.io\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Jones\",\n    \"emailAddress\": \"david.jones@futuretech.co\",\n    \"link_to_account\": \"Forge Group\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Lee\",\n    \"emailAddress\": \"karen.lee@cloudnine.io\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Jennifer\",\n    \"lastName\": \"White\",\n    \"emailAddress\": \"jennifer.white@primesystems.org\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Nancy\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"nancy.martin@innovate.io\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Johnson\",\n    \"emailAddress\": \"matthew.johnson@techcorp.com\",\n    \"link_to_account\": \"Quartz Analytics\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Allen\",\n    \"emailAddress\": \"patricia.allen@techcorp.com\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Thompson\",\n    \"emailAddress\": \"sarah.thompson@cloudnine.io\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Smith\",\n    \"emailAddress\": \"anthony.smith@globalinc.net\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Scott\",\n    \"emailAddress\": \"barbara.scott@cloudnine.io\",\n    \"link_to_account\": \"Nexus Systems\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Robinson\",\n    \"emailAddress\": \"richard.robinson@innovate.io\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Taylor\",\n    \"emailAddress\": \"steven.taylor@nexusgroup.com\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Helen\",\n    \"lastName\": \"King\",\n    \"emailAddress\": \"helen.king@cloudnine.io\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Emma\",\n    \"lastName\": \"Williams\",\n    \"emailAddress\": \"emma.williams@globalinc.net\",\n    \"link_to_account\": \"Synapse Labs\"\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Technical Architecture Review\",\n    \"link_to_account\": \"Forge Group\",\n    \"link_to_contacts\": [\n      \"Betty Young\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Customer Success Check-in\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Emma Williams\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Contract Renewal Discussion\",\n    \"link_to_account\": \"Quartz Analytics\",\n    \"link_to_contacts\": [\n      \"Barbara Scott\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Incident Post-Mortem\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Matthew Johnson\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Budget Planning Session\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Helen King\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Q1 Strategy Review\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Jennifer White\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Sprint Retrospective\",\n    \"link_to_account\": \"Nexus Systems\",\n    \"link_to_contacts\": [\n      \"Nancy Martin\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Compliance Review Meeting\",\n    \"link_to_account\": \"Quartz Analytics\",\n    \"link_to_contacts\": [\n      \"Barbara Scott\"\n    ]\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "bafaa921-6dcd-4666-8251-ecce2b1618ca"
+        },
+        "verification_type": "exact",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 101,
+          "params": {
+            "accounts": [
+              "Forge Group",
+              "Quartz Analytics",
+              "Nexus Systems",
+              "Synapse Labs"
+            ],
+            "contacts": [
+              {
+                "first_name": "Betty",
+                "last_name": "Young",
+                "email": "betty.young@innovate.io",
+                "account": "Forge Group"
+              },
+              {
+                "first_name": "Daniel",
+                "last_name": "Wright",
+                "email": "daniel.wright@innovate.io",
+                "account": "Forge Group"
+              },
+              {
+                "first_name": "James",
+                "last_name": "Garcia",
+                "email": "james.garcia@innovate.io",
+                "account": "Forge Group"
+              },
+              {
+                "first_name": "David",
+                "last_name": "Jones",
+                "email": "david.jones@futuretech.co",
+                "account": "Forge Group"
+              },
+              {
+                "first_name": "Karen",
+                "last_name": "Lee",
+                "email": "karen.lee@cloudnine.io",
+                "account": "Quartz Analytics"
+              },
+              {
+                "first_name": "Jennifer",
+                "last_name": "White",
+                "email": "jennifer.white@primesystems.org",
+                "account": "Quartz Analytics"
+              },
+              {
+                "first_name": "Nancy",
+                "last_name": "Martin",
+                "email": "nancy.martin@innovate.io",
+                "account": "Quartz Analytics"
+              },
+              {
+                "first_name": "Matthew",
+                "last_name": "Johnson",
+                "email": "matthew.johnson@techcorp.com",
+                "account": "Quartz Analytics"
+              },
+              {
+                "first_name": "Patricia",
+                "last_name": "Allen",
+                "email": "patricia.allen@techcorp.com",
+                "account": "Nexus Systems"
+              },
+              {
+                "first_name": "Sarah",
+                "last_name": "Thompson",
+                "email": "sarah.thompson@cloudnine.io",
+                "account": "Nexus Systems"
+              },
+              {
+                "first_name": "Anthony",
+                "last_name": "Smith",
+                "email": "anthony.smith@globalinc.net",
+                "account": "Nexus Systems"
+              },
+              {
+                "first_name": "Barbara",
+                "last_name": "Scott",
+                "email": "barbara.scott@cloudnine.io",
+                "account": "Nexus Systems"
+              },
+              {
+                "first_name": "Richard",
+                "last_name": "Robinson",
+                "email": "richard.robinson@innovate.io",
+                "account": "Synapse Labs"
+              },
+              {
+                "first_name": "Steven",
+                "last_name": "Taylor",
+                "email": "steven.taylor@nexusgroup.com",
+                "account": "Synapse Labs"
+              },
+              {
+                "first_name": "Helen",
+                "last_name": "King",
+                "email": "helen.king@cloudnine.io",
+                "account": "Synapse Labs"
+              },
+              {
+                "first_name": "Emma",
+                "last_name": "Williams",
+                "email": "emma.williams@globalinc.net",
+                "account": "Synapse Labs"
+              }
+            ],
+            "meetings": [
+              {
+                "name": "Technical Architecture Review",
+                "account": "Forge Group",
+                "contacts": [
+                  {
+                    "first_name": "Betty",
+                    "last_name": "Young",
+                    "email": "betty.young@innovate.io",
+                    "account": "Forge Group"
+                  }
+                ]
+              },
+              {
+                "name": "Customer Success Check-in",
+                "account": "Nexus Systems",
+                "contacts": [
+                  {
+                    "first_name": "Emma",
+                    "last_name": "Williams",
+                    "email": "emma.williams@globalinc.net",
+                    "account": "Synapse Labs"
+                  }
+                ]
+              },
+              {
+                "name": "Contract Renewal Discussion",
+                "account": "Quartz Analytics",
+                "contacts": [
+                  {
+                    "first_name": "Barbara",
+                    "last_name": "Scott",
+                    "email": "barbara.scott@cloudnine.io",
+                    "account": "Nexus Systems"
+                  }
+                ]
+              },
+              {
+                "name": "Incident Post-Mortem",
+                "account": "Nexus Systems",
+                "contacts": [
+                  {
+                    "first_name": "Matthew",
+                    "last_name": "Johnson",
+                    "email": "matthew.johnson@techcorp.com",
+                    "account": "Quartz Analytics"
+                  }
+                ]
+              },
+              {
+                "name": "Budget Planning Session",
+                "account": "Nexus Systems",
+                "contacts": [
+                  {
+                    "first_name": "Helen",
+                    "last_name": "King",
+                    "email": "helen.king@cloudnine.io",
+                    "account": "Synapse Labs"
+                  }
+                ]
+              },
+              {
+                "name": "Q1 Strategy Review",
+                "account": "Nexus Systems",
+                "contacts": [
+                  {
+                    "first_name": "Jennifer",
+                    "last_name": "White",
+                    "email": "jennifer.white@primesystems.org",
+                    "account": "Quartz Analytics"
+                  }
+                ]
+              },
+              {
+                "name": "Sprint Retrospective",
+                "account": "Nexus Systems",
+                "contacts": [
+                  {
+                    "first_name": "Nancy",
+                    "last_name": "Martin",
+                    "email": "nancy.martin@innovate.io",
+                    "account": "Quartz Analytics"
+                  }
+                ]
+              },
+              {
+                "name": "Compliance Review Meeting",
+                "account": "Quartz Analytics",
+                "contacts": [
+                  {
+                    "first_name": "Barbara",
+                    "last_name": "Scott",
+                    "email": "barbara.scott@cloudnine.io",
+                    "account": "Nexus Systems"
+                  }
+                ]
+              }
+            ],
+            "target_account": "Forge Group",
+            "target_meeting": "Technical Architecture Review",
+            "target_contact": {
+              "first_name": "Betty",
+              "last_name": "Young",
+              "email": "betty.young@innovate.io",
+              "account": "Forge Group"
+            }
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_meeting_contact_email_medium_000101",
+          "trial_index": 0,
+          "session_id": "0f688444-d700-4676-a9e6-67ecc740a3cd",
+          "agent_output": null,
+          "passed": false,
+          "status": "failed",
+          "duration_seconds": 129.15629220902338,
+          "error": "FlowExecutionError: Failed to click: button[type='submit'], input[type='submit'], .btn-primary, button.btn-primary - Page.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"button[type='submit'], input[type='submit'], .btn-primary, button.btn-primary\")\n    - locator resolved to <button tabindex=\"3\" type=\"submit\" id=\"btn-login\" class=\"btn btn-primary btn-s-wide\">Log in</button>\n  - attempting click action\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n    - waiting 20ms\n    2 \u00d7 waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - element is outside of the viewport\n    - retrying click action\n      - waiting 100ms\n    57 \u00d7 waiting for element to be visible, enabled and stable\n       - element is visible, enabled and stable\n       - scrolling into view if needed\n       - done scrolling\n       - element is outside of the viewport\n     - retrying click action\n       - waiting 500ms\n"
+        }
+      ],
+      "num_trials": 1,
+      "num_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "pass_at_8": 0.0
+    },
+    {
+      "task": {
+        "task_id": "espocrm_account_total_revenue_hard_000102",
+        "template_id": "espocrm_account_total_revenue",
+        "difficulty": 3,
+        "difficulty_name": "HARD",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. Among accounts that have at least 3 opportunities, which account has the highest total opportunity value? Return ONLY the account name as plain text.",
+        "expected_answer": "Summit Partners",
+        "answer_format": "string",
+        "datagen_commands": [
+          "Delete ALL existing Opportunity records from the EspoCRM database.",
+          "Please create the following test data for the CRM:\n\n## Task: Account Total Revenue\n\n## Context\nCreate accounts and opportunities.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Network Optimization Project\",\n    \"amount\": 5447178,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Workflow Automation Suite\",\n    \"amount\": 2642304,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Enterprise Platform Upgrade\",\n    \"amount\": 4982166,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Inventory Management Solution\",\n    \"amount\": 8387537,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Customer Feedback System\",\n    \"amount\": 9080408,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Managed Services Agreement\",\n    \"amount\": 7055402,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Cloud Migration Project\",\n    \"amount\": 3938665,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Consulting Engagement\",\n    \"amount\": 9453504,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Performance Tuning Project\",\n    \"amount\": 1311110,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Customer Portal Development\",\n    \"amount\": 2501073,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Project Management Tool\",\n    \"amount\": 3385964,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Chatbot Implementation\",\n    \"amount\": 1714999,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Marketing Automation Platform\",\n    \"amount\": 4773542,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Quality Assurance Framework\",\n    \"amount\": 3386707,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Digital Transformation Initiative\",\n    \"amount\": 5781344,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - ERP System Deployment\",\n    \"amount\": 3130799,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Training & Onboarding Program\",\n    \"amount\": 9150860,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Backup & Recovery Service\",\n    \"amount\": 2802452,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Document Management System\",\n    \"amount\": 8548148,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Virtualization Platform\",\n    \"amount\": 1853082,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Disaster Recovery Setup\",\n    \"amount\": 7028930,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Annual License Renewal\",\n    \"amount\": 3019925,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Business Intelligence Dashboard\",\n    \"amount\": 3026733,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Security Compliance Audit\",\n    \"amount\": 7507830,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Database Migration Service\",\n    \"amount\": 5832667,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Monitoring & Alerting Platform\",\n    \"amount\": 7970043,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Compliance Framework Setup\",\n    \"amount\": 4580837,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Infrastructure Modernization\",\n    \"amount\": 3654693,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Identity Management System\",\n    \"amount\": 3881097,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - CRM Customization Package\",\n    \"amount\": 8305758,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Data Warehouse Setup\",\n    \"amount\": 8256967,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Supply Chain Optimization\",\n    \"amount\": 4305893,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Accounting Software Upgrade\",\n    \"amount\": 2058241,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Echo Tech\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "317b49ea-0d3c-4b2e-8c13-5afb19d9df13"
+        },
+        "verification_type": "exact",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 102,
+          "params": {
+            "accounts": [
+              "Summit Partners",
+              "Jasper Holdings",
+              "Granite Enterprises",
+              "Zenith Corp",
+              "Vertex Dynamics",
+              "Echo Tech"
+            ],
+            "opportunities": [
+              {
+                "name": "Summit Partners - Network Optimization Project",
+                "account": "Summit Partners",
+                "amount": 5447178,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Summit Partners - Workflow Automation Suite",
+                "account": "Summit Partners",
+                "amount": 2642304,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Summit Partners - Enterprise Platform Upgrade",
+                "account": "Summit Partners",
+                "amount": 4982166,
+                "stage": "Negotiation/Review"
+              },
+              {
+                "name": "Summit Partners - Inventory Management Solution",
+                "account": "Summit Partners",
+                "amount": 8387537,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Summit Partners - Customer Feedback System",
+                "account": "Summit Partners",
+                "amount": 9080408,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Summit Partners - Managed Services Agreement",
+                "account": "Summit Partners",
+                "amount": 7055402,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Summit Partners - Cloud Migration Project",
+                "account": "Summit Partners",
+                "amount": 3938665,
+                "stage": "Needs Analysis"
+              },
+              {
+                "name": "Summit Partners - Consulting Engagement",
+                "account": "Summit Partners",
+                "amount": 9453504,
+                "stage": "Negotiation/Review"
+              },
+              {
+                "name": "Jasper Holdings - Performance Tuning Project",
+                "account": "Jasper Holdings",
+                "amount": 1311110,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Jasper Holdings - Customer Portal Development",
+                "account": "Jasper Holdings",
+                "amount": 2501073,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Jasper Holdings - Project Management Tool",
+                "account": "Jasper Holdings",
+                "amount": 3385964,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Jasper Holdings - Chatbot Implementation",
+                "account": "Jasper Holdings",
+                "amount": 1714999,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Jasper Holdings - Marketing Automation Platform",
+                "account": "Jasper Holdings",
+                "amount": 4773542,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Jasper Holdings - Quality Assurance Framework",
+                "account": "Jasper Holdings",
+                "amount": 3386707,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Jasper Holdings - Digital Transformation Initiative",
+                "account": "Jasper Holdings",
+                "amount": 5781344,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Granite Enterprises - ERP System Deployment",
+                "account": "Granite Enterprises",
+                "amount": 3130799,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Granite Enterprises - Training & Onboarding Program",
+                "account": "Granite Enterprises",
+                "amount": 9150860,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Granite Enterprises - Backup & Recovery Service",
+                "account": "Granite Enterprises",
+                "amount": 2802452,
+                "stage": "Needs Analysis"
+              },
+              {
+                "name": "Granite Enterprises - Document Management System",
+                "account": "Granite Enterprises",
+                "amount": 8548148,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Zenith Corp - Virtualization Platform",
+                "account": "Zenith Corp",
+                "amount": 1853082,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Zenith Corp - Disaster Recovery Setup",
+                "account": "Zenith Corp",
+                "amount": 7028930,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Zenith Corp - Annual License Renewal",
+                "account": "Zenith Corp",
+                "amount": 3019925,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Vertex Dynamics - Business Intelligence Dashboard",
+                "account": "Vertex Dynamics",
+                "amount": 3026733,
+                "stage": "Prospecting"
+              },
+              {
+                "name": "Vertex Dynamics - Security Compliance Audit",
+                "account": "Vertex Dynamics",
+                "amount": 7507830,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Vertex Dynamics - Database Migration Service",
+                "account": "Vertex Dynamics",
+                "amount": 5832667,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Echo Tech - Monitoring & Alerting Platform",
+                "account": "Echo Tech",
+                "amount": 7970043,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Echo Tech - Compliance Framework Setup",
+                "account": "Echo Tech",
+                "amount": 4580837,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Echo Tech - Infrastructure Modernization",
+                "account": "Echo Tech",
+                "amount": 3654693,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Echo Tech - Identity Management System",
+                "account": "Echo Tech",
+                "amount": 3881097,
+                "stage": "Prospecting"
+              },
+              {
+                "name": "Echo Tech - CRM Customization Package",
+                "account": "Echo Tech",
+                "amount": 8305758,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Echo Tech - Data Warehouse Setup",
+                "account": "Echo Tech",
+                "amount": 8256967,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Echo Tech - Supply Chain Optimization",
+                "account": "Echo Tech",
+                "amount": 4305893,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Echo Tech - Accounting Software Upgrade",
+                "account": "Echo Tech",
+                "amount": 2058241,
+                "stage": "Needs Analysis"
+              }
+            ],
+            "target_account": "Summit Partners",
+            "target_total": 50987164
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_account_total_revenue_hard_000102",
+          "trial_index": 0,
+          "session_id": "3d1ef902-c154-4b06-92d5-f2a31c4cecfc",
+          "agent_output": "Perfect! I can see Zenith Corp has exactly 3 opportunities:\n1. Annual License Renewal - $3,019,925.00\n2. Disaster Recovery Setup - $7,028,930.00\n3. Virtualization Platform - $1,853,082.00\n\n**Zenith Corp Total: $11,901,937.00**\n\nNow I have all the data for accounts with at least 3 opportunities. Let me compile the final summary:\n\n**Accounts with at least 3 opportunities and their total opportunity values:**\n\n1. **Echo Tech** (8 opportunities): $43,013,529.00\n2. **Summit Partners** (8 opportunities): $50,987,164.00\n3. **Granite Enterprises** (4 opportunities): $23,632,259.00\n4. **Jasper Holdings** (7 opportunities): $22,854,739.00\n5. **Vertex Dynamics** (3 opportunities): $16,367,230.00\n6. **Zenith Corp** (3 opportunities): $11,901,937.00\n\nThe account with the highest total opportunity value among those with at least 3 opportunities is **Summit Partners** with a total of $50,987,164.00.\n\nSummit Partners",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 545.2177191670053,
+          "error": null
+        }
+      ],
+      "num_trials": 1,
+      "num_passed": 1,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "pass_at_8": 1.0
+    },
+    {
+      "task": {
+        "task_id": "espocrm_lead_conversion_count_expert_000103",
+        "template_id": "espocrm_lead_conversion_count",
+        "difficulty": 4,
+        "difficulty_name": "EXPERT",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. Find all leads. Determine how many were converted in December 2025. Then calculate what percentage of ALL leads this represents. Return ONLY the count of converted leads in that month as a number.",
+        "expected_answer": 4,
+        "answer_format": "number",
+        "datagen_commands": [
+          "Delete ALL existing Lead records from the EspoCRM database.",
+          "Please create the following test data for the CRM:\n\n## Task: Lead Conversion Count\n\n## Context\nCreate leads with conversion statuses.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Hill\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Miller\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Brown\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Paul\",\n    \"lastName\": \"Anderson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-02\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"Brown\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Martinez\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Lewis\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-10-25\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Harris\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Michael\",\n    \"lastName\": \"Robinson\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Rodriguez\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Lee\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Miller\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Maria\",\n    \"lastName\": \"Martin\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Lee\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-12\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"King\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-02-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Young\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-01\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Martin\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"King\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Scott\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-11\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Martinez\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "fbb5fe94-dd7c-4efa-b480-f4dbec50d298"
+        },
+        "verification_type": "numeric_tolerance",
+        "verification_config": {
+          "tolerance": 0.01
+        },
+        "metadata": {
+          "seed": 103,
+          "params": {
+            "leads": [
+              {
+                "firstName": "Thomas",
+                "lastName": "Hill",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Andrew",
+                "lastName": "Miller",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Karen",
+                "lastName": "Brown",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Paul",
+                "lastName": "Anderson",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Linda",
+                "lastName": "Williams",
+                "status": "Converted",
+                "converted_at": "2025-01-02"
+              },
+              {
+                "firstName": "Lisa",
+                "lastName": "Brown",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Charles",
+                "lastName": "Martinez",
+                "status": "Converted",
+                "converted_at": "2025-12-19"
+              },
+              {
+                "firstName": "Karen",
+                "lastName": "Lewis",
+                "status": "Converted",
+                "converted_at": "2025-10-25"
+              },
+              {
+                "firstName": "Andrew",
+                "lastName": "Harris",
+                "status": "Converted",
+                "converted_at": "2025-12-19"
+              },
+              {
+                "firstName": "Michael",
+                "lastName": "Robinson",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Andrew",
+                "lastName": "Rodriguez",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Steven",
+                "lastName": "Lee",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Charles",
+                "lastName": "Miller",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Maria",
+                "lastName": "Martin",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Patricia",
+                "lastName": "Lee",
+                "status": "Converted",
+                "converted_at": "2025-12-12"
+              },
+              {
+                "firstName": "Sarah",
+                "lastName": "King",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Andrew",
+                "lastName": "Williams",
+                "status": "Converted",
+                "converted_at": "2025-02-19"
+              },
+              {
+                "firstName": "Steven",
+                "lastName": "Young",
+                "status": "Converted",
+                "converted_at": "2025-12-01"
+              },
+              {
+                "firstName": "Barbara",
+                "lastName": "Martin",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Richard",
+                "lastName": "King",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Karen",
+                "lastName": "Scott",
+                "status": "Converted",
+                "converted_at": "2025-01-11"
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "Martinez",
+                "status": "In Process",
+                "converted_at": null
+              }
+            ],
+            "target_month": 12,
+            "target_year": 2025,
+            "month_name": "December",
+            "expected_count": 4
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_lead_conversion_count_expert_000103",
+          "trial_index": 0,
+          "session_id": "6961a686-b0e9-4e8e-8fea-cf22a63e6bdd",
+          "agent_output": "Perfect! Andrew Williams was converted on **Feb 18, 2025 16:00** - this is in February 2025, NOT December 2025.\n\nNow I have checked all 8 converted leads:\n1. Linda Williams - Jan 01, 2025 (NOT December)\n2. Charles Martinez - Dec 18, 2025 (December 2025) \u2713\n3. Steven Young - Nov 30, 2025 (NOT December)\n4. Andrew Harris - Dec 18, 2025 (December 2025) \u2713\n5. Karen Scott - Jan 10, 2025 (NOT December)\n6. Karen Lewis - Oct 24, 2025 (NOT December)\n7. Patricia Lee - Dec 11, 2025 (December 2025) \u2713\n8. Andrew Williams - Feb 18, 2025 (NOT December)\n\n**Summary:**\n- Total leads: 22\n- Total converted leads: 8\n- Leads converted in December 2025: 3 (Charles Martinez, Andrew Harris, Patricia Lee)\n- Percentage: 3/22 = 13.64%\n\nThe count of leads converted in December 2025 is **3**.\n\n3",
+          "passed": false,
+          "status": "completed",
+          "duration_seconds": 337.56839137501083,
+          "error": null
+        }
+      ],
+      "num_trials": 1,
+      "num_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "pass_at_8": 0.0
+    }
+  ],
+  "summary": {
+    "total_tasks": 4,
+    "total_trials": 4,
+    "total_passed": 2,
+    "pass@1": 0.5,
+    "pass@4": 0.5,
+    "pass@8": 0.5,
+    "by_difficulty": {
+      "EASY": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "MEDIUM": {
+        "count": 1,
+        "avg_pass@1": 0.0
+      },
+      "HARD": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "EXPERT": {
+        "count": 1,
+        "avg_pass@1": 0.0
+      }
+    },
+    "by_template": {
+      "espocrm_highest_value_opportunity": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "espocrm_meeting_contact_email": {
+        "count": 1,
+        "avg_pass@1": 0.0
+      },
+      "espocrm_account_total_revenue": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "espocrm_lead_conversion_count": {
+        "count": 1,
+        "avg_pass@1": 0.0
+      }
+    }
+  }
+}

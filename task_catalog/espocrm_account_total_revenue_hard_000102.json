@@ -1,0 +1,238 @@
+{
+  "task_id": "espocrm_account_total_revenue_hard_000102",
+  "template_id": "espocrm_account_total_revenue",
+  "difficulty": 3,
+  "difficulty_name": "HARD",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. Among accounts that have at least 3 opportunities, which account has the highest total opportunity value? Return ONLY the account name as plain text.",
+  "expected_answer": "Summit Partners",
+  "answer_format": "string",
+  "datagen_commands": [
+    "Delete ALL existing Opportunity records from the EspoCRM database.",
+    "Please create the following test data for the CRM:\n\n## Task: Account Total Revenue\n\n## Context\nCreate accounts and opportunities.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Network Optimization Project\",\n    \"amount\": 5447178,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Workflow Automation Suite\",\n    \"amount\": 2642304,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Enterprise Platform Upgrade\",\n    \"amount\": 4982166,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Inventory Management Solution\",\n    \"amount\": 8387537,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Customer Feedback System\",\n    \"amount\": 9080408,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Managed Services Agreement\",\n    \"amount\": 7055402,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Cloud Migration Project\",\n    \"amount\": 3938665,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Summit Partners - Consulting Engagement\",\n    \"amount\": 9453504,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Summit Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Performance Tuning Project\",\n    \"amount\": 1311110,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Customer Portal Development\",\n    \"amount\": 2501073,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Project Management Tool\",\n    \"amount\": 3385964,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Chatbot Implementation\",\n    \"amount\": 1714999,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Marketing Automation Platform\",\n    \"amount\": 4773542,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Quality Assurance Framework\",\n    \"amount\": 3386707,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Holdings - Digital Transformation Initiative\",\n    \"amount\": 5781344,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Holdings\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - ERP System Deployment\",\n    \"amount\": 3130799,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Training & Onboarding Program\",\n    \"amount\": 9150860,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Backup & Recovery Service\",\n    \"amount\": 2802452,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Granite Enterprises - Document Management System\",\n    \"amount\": 8548148,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Granite Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Virtualization Platform\",\n    \"amount\": 1853082,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Disaster Recovery Setup\",\n    \"amount\": 7028930,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Zenith Corp - Annual License Renewal\",\n    \"amount\": 3019925,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Zenith Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Business Intelligence Dashboard\",\n    \"amount\": 3026733,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Security Compliance Audit\",\n    \"amount\": 7507830,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vertex Dynamics - Database Migration Service\",\n    \"amount\": 5832667,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Vertex Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Monitoring & Alerting Platform\",\n    \"amount\": 7970043,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Compliance Framework Setup\",\n    \"amount\": 4580837,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Infrastructure Modernization\",\n    \"amount\": 3654693,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Identity Management System\",\n    \"amount\": 3881097,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - CRM Customization Package\",\n    \"amount\": 8305758,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Data Warehouse Setup\",\n    \"amount\": 8256967,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Supply Chain Optimization\",\n    \"amount\": 4305893,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Echo Tech\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Echo Tech - Accounting Software Upgrade\",\n    \"amount\": 2058241,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Echo Tech\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "317b49ea-0d3c-4b2e-8c13-5afb19d9df13"
+  },
+  "verification_type": "exact",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 102,
+    "params": {
+      "accounts": [
+        "Summit Partners",
+        "Jasper Holdings",
+        "Granite Enterprises",
+        "Zenith Corp",
+        "Vertex Dynamics",
+        "Echo Tech"
+      ],
+      "opportunities": [
+        {
+          "name": "Summit Partners - Network Optimization Project",
+          "account": "Summit Partners",
+          "amount": 5447178,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Summit Partners - Workflow Automation Suite",
+          "account": "Summit Partners",
+          "amount": 2642304,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Summit Partners - Enterprise Platform Upgrade",
+          "account": "Summit Partners",
+          "amount": 4982166,
+          "stage": "Negotiation/Review"
+        },
+        {
+          "name": "Summit Partners - Inventory Management Solution",
+          "account": "Summit Partners",
+          "amount": 8387537,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Summit Partners - Customer Feedback System",
+          "account": "Summit Partners",
+          "amount": 9080408,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Summit Partners - Managed Services Agreement",
+          "account": "Summit Partners",
+          "amount": 7055402,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Summit Partners - Cloud Migration Project",
+          "account": "Summit Partners",
+          "amount": 3938665,
+          "stage": "Needs Analysis"
+        },
+        {
+          "name": "Summit Partners - Consulting Engagement",
+          "account": "Summit Partners",
+          "amount": 9453504,
+          "stage": "Negotiation/Review"
+        },
+        {
+          "name": "Jasper Holdings - Performance Tuning Project",
+          "account": "Jasper Holdings",
+          "amount": 1311110,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Jasper Holdings - Customer Portal Development",
+          "account": "Jasper Holdings",
+          "amount": 2501073,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Jasper Holdings - Project Management Tool",
+          "account": "Jasper Holdings",
+          "amount": 3385964,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Jasper Holdings - Chatbot Implementation",
+          "account": "Jasper Holdings",
+          "amount": 1714999,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Jasper Holdings - Marketing Automation Platform",
+          "account": "Jasper Holdings",
+          "amount": 4773542,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Jasper Holdings - Quality Assurance Framework",
+          "account": "Jasper Holdings",
+          "amount": 3386707,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Jasper Holdings - Digital Transformation Initiative",
+          "account": "Jasper Holdings",
+          "amount": 5781344,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Granite Enterprises - ERP System Deployment",
+          "account": "Granite Enterprises",
+          "amount": 3130799,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Granite Enterprises - Training & Onboarding Program",
+          "account": "Granite Enterprises",
+          "amount": 9150860,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Granite Enterprises - Backup & Recovery Service",
+          "account": "Granite Enterprises",
+          "amount": 2802452,
+          "stage": "Needs Analysis"
+        },
+        {
+          "name": "Granite Enterprises - Document Management System",
+          "account": "Granite Enterprises",
+          "amount": 8548148,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Zenith Corp - Virtualization Platform",
+          "account": "Zenith Corp",
+          "amount": 1853082,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Zenith Corp - Disaster Recovery Setup",
+          "account": "Zenith Corp",
+          "amount": 7028930,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Zenith Corp - Annual License Renewal",
+          "account": "Zenith Corp",
+          "amount": 3019925,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Vertex Dynamics - Business Intelligence Dashboard",
+          "account": "Vertex Dynamics",
+          "amount": 3026733,
+          "stage": "Prospecting"
+        },
+        {
+          "name": "Vertex Dynamics - Security Compliance Audit",
+          "account": "Vertex Dynamics",
+          "amount": 7507830,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Vertex Dynamics - Database Migration Service",
+          "account": "Vertex Dynamics",
+          "amount": 5832667,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Echo Tech - Monitoring & Alerting Platform",
+          "account": "Echo Tech",
+          "amount": 7970043,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Echo Tech - Compliance Framework Setup",
+          "account": "Echo Tech",
+          "amount": 4580837,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Echo Tech - Infrastructure Modernization",
+          "account": "Echo Tech",
+          "amount": 3654693,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Echo Tech - Identity Management System",
+          "account": "Echo Tech",
+          "amount": 3881097,
+          "stage": "Prospecting"
+        },
+        {
+          "name": "Echo Tech - CRM Customization Package",
+          "account": "Echo Tech",
+          "amount": 8305758,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Echo Tech - Data Warehouse Setup",
+          "account": "Echo Tech",
+          "amount": 8256967,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Echo Tech - Supply Chain Optimization",
+          "account": "Echo Tech",
+          "amount": 4305893,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Echo Tech - Accounting Software Upgrade",
+          "account": "Echo Tech",
+          "amount": 2058241,
+          "stage": "Needs Analysis"
+        }
+      ],
+      "target_account": "Summit Partners",
+      "target_total": 50987164
+    }
+  }
+}
