@@ -6,7 +6,11 @@ from datagen_client import DatagenSession, DatagenEnvSpec
 from helpers import extract_json_from_datagen_response
 from worlds_client import WorldsClient
 
+import logging
+
 load_dotenv(dotenv_path=".env")
+
+logging.basicConfig(level=logging.INFO)
 
 PLATO_API_KEY = os.getenv("PLATO_API_KEY")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
@@ -102,6 +106,76 @@ async def run_chonos_session(prompt: str):
     print(f"Agent output: {agent_output}")
 
 
+async def generate_and_seed_tasks(count: int = 16, seed_start: int = 42):
+    """Generate task instances and seed their data into environments."""
+    from task_templates import generate_task_batch
+    from task_runner import seed_task_batch, save_tasks
+
+    tasks = generate_task_batch(count=count, seed_start=seed_start)
+    print(f"Generated {len(tasks)} tasks")
+
+    seeded = await seed_task_batch(tasks, concurrency=3)
+    save_tasks(seeded)
+    return seeded
+
+
+async def run_full_benchmark(
+    num_trials: int = 8,
+    model: str = "anthropic/claude-sonnet-4-5",
+    task_concurrency: int = 2,
+    trial_concurrency: int = 2,
+):
+    """Load seeded tasks and run the full benchmark."""
+    from task_runner import load_tasks, run_benchmark, print_benchmark_report, save_benchmark_results
+
+    tasks = load_tasks()
+    if not tasks:
+        print("No tasks found in task_catalog/. Run generate_and_seed_tasks first.")
+        return
+
+    results = await run_benchmark(
+        tasks,
+        num_trials=num_trials,
+        model_name=model,
+        task_concurrency=task_concurrency,
+        trial_concurrency=trial_concurrency,
+    )
+    print_benchmark_report(results)
+    save_benchmark_results(results)
+    return results
+
+
+async def e2e_single_task():
+    """End-to-end test: generate 1 task, seed, run 1 trial, verify."""
+    from task_templates import instantiate_task, DifficultyLevel, HighestValueOpportunityTemplate
+    from task_runner import seed_task_data, run_single_trial, save_tasks, load_tasks
+
+    task = instantiate_task(HighestValueOpportunityTemplate(), DifficultyLevel.EASY, seed=42)
+    print(f"Task: {task.task_id}")
+    print(f"Prompt: {task.prompt}")
+    print(f"Expected: {task.expected_answer}")
+
+    task = await seed_task_data(task)
+    save_tasks([task])
+
+    result = await run_single_trial(task, trial_index=0)
+    print(f"\nStatus: {result.status}")
+    print(f"Passed: {result.passed}")
+    print(f"Output: {result.agent_output}")
+    print(f"Expected: {task.expected_answer}")
+    print(f"Duration: {result.duration_seconds:.1f}s")
+    print(f"Error: {result.error}")
+    print(f"Session ID: {result.session_id}")
+
+
 if __name__ == "__main__":
-    asyncio.run(run_chonos_session("Give me a json list in the format of [{\"name\": \"<name>\", \"email\": \"<email>\", \"mattermostUsername\": \"<mattermostUsername>\"}] of all the users in the espocrm and their associated mattermost usernames"))
+    # Uncomment the workflow you want to run:
+
+    # Original workflows
+    # asyncio.run(run_chonos_session("Give me a json list ..."))
     # asyncio.run(run_datagen_session())
+
+    # Task generation pipeline
+    # asyncio.run(generate_and_seed_tasks(count=16))
+    # asyncio.run(run_full_benchmark(num_trials=8))
+    asyncio.run(e2e_single_task())

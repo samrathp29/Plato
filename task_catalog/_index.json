@@ -1,0 +1,84 @@
+[
+  {
+    "task_id": "espocrm_highest_value_opportunity_easy_000042",
+    "template_id": "espocrm_highest_value_opportunity",
+    "difficulty": 1,
+    "difficulty_name": "EASY",
+    "simulators": [
+      "espocrm"
+    ],
+    "prompt": "You are using an EspoCRM application. What is the name of the opportunity with the highest amount? Return ONLY the opportunity name as plain text, nothing else.",
+    "expected_answer": "Ionic Industries - Payment Processing Integration",
+    "answer_format": "string",
+    "datagen_commands": [
+      "Please create the following test data for the CRM:\n\n## Task: Highest Value Opportunity\n\n## Context\nCreate accounts and opportunities in EspoCRM. Each opportunity must be linked to its specified account. Use the exact names and amounts provided.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Nova Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Ionic Industries - HR Management System\",\n    \"amount\": 447500,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Ionic Industries - Performance Tuning Project\",\n    \"amount\": 129000,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Ionic Industries - Payment Processing Integration\",\n    \"amount\": 453500,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Ionic Industries - Virtualization Platform\",\n    \"amount\": 61500,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Ionic Industries - Annual License Renewal\",\n    \"amount\": 204500,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Ionic Industries\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Nova Partners - Backup & Recovery Service\",\n    \"amount\": 152000,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Nova Partners\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Nova Partners - CRM Customization Package\",\n    \"amount\": 242000,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Nova Partners\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+    ],
+    "artifact_ids": {
+      "espocrm": "163e542d-53d7-4477-ade0-e6b843a83a3a"
+    },
+    "verification_type": "exact",
+    "verification_config": {
+      "case_sensitive": false
+    },
+    "metadata": {
+      "seed": 42,
+      "params": {
+        "accounts": [
+          {
+            "name": "Ionic Industries"
+          },
+          {
+            "name": "Nova Partners"
+          }
+        ],
+        "opportunities": [
+          {
+            "name": "Ionic Industries - HR Management System",
+            "account": "Ionic Industries",
+            "stage": "Proposal/Price Quote",
+            "amount": 447500
+          },
+          {
+            "name": "Ionic Industries - Performance Tuning Project",
+            "account": "Ionic Industries",
+            "stage": "Negotiation/Review",
+            "amount": 129000
+          },
+          {
+            "name": "Ionic Industries - Payment Processing Integration",
+            "account": "Ionic Industries",
+            "stage": "Value Proposition",
+            "amount": 453500
+          },
+          {
+            "name": "Ionic Industries - Virtualization Platform",
+            "account": "Ionic Industries",
+            "stage": "Qualification",
+            "amount": 61500
+          },
+          {
+            "name": "Ionic Industries - Annual License Renewal",
+            "account": "Ionic Industries",
+            "stage": "Prospecting",
+            "amount": 204500
+          },
+          {
+            "name": "Nova Partners - Backup & Recovery Service",
+            "account": "Nova Partners",
+            "stage": "Proposal/Price Quote",
+            "amount": 152000
+          },
+          {
+            "name": "Nova Partners - CRM Customization Package",
+            "account": "Nova Partners",
+            "stage": "Qualification",
+            "amount": 242000
+          }
+        ],
+        "target_opportunity_name": "Ionic Industries - Payment Processing Integration",
+        "target_amount": 453500,
+        "target_account": "Ionic Industries"
+      }
+    }
+  }
+]
