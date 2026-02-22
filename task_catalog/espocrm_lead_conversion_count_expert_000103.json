@@ -7,14 +7,14 @@
     "espocrm"
   ],
   "prompt": "You are using an EspoCRM application. Find all leads. Determine how many were converted in December 2025. Then calculate what percentage of ALL leads this represents. Return ONLY the count of converted leads in that month as a number.",
-  "expected_answer": 4,
+  "expected_answer": 3,
   "answer_format": "number",
   "datagen_commands": [
     "Delete ALL existing Lead records from the EspoCRM database.",
-    "Please create the following test data for the CRM:\n\n## Task: Lead Conversion Count\n\n## Context\nCreate leads with conversion statuses.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Hill\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Miller\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Brown\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Paul\",\n    \"lastName\": \"Anderson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-02\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"Brown\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Martinez\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Lewis\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-10-25\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Harris\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Michael\",\n    \"lastName\": \"Robinson\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Rodriguez\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Lee\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Miller\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Maria\",\n    \"lastName\": \"Martin\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Lee\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-12\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"King\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-02-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Young\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-01\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Martin\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"King\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Scott\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-11\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Martinez\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+    "Please create the following test data for the CRM:\n\n## Task: Lead Conversion Count\n\n## Context\nCreate leads with conversion statuses.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Hill\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Miller\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Brown\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Paul\",\n    \"lastName\": \"Anderson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-06\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"Brown\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Martinez\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-23\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Lewis\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-10-24\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"Williams\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-24\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Martin\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Hill\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-08-21\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Michael\",\n    \"lastName\": \"Robinson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"King\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-05-08\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Hill\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-11-07\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Martin\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Helen\",\n    \"lastName\": \"White\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Thomas\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-10-24\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Thomas\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Walker\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Young\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-22\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"White\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-12-17\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"David\",\n    \"lastName\": \"White\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-01-20\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
   ],
   "artifact_ids": {
-    "espocrm": "fbb5fe94-dd7c-4efa-b480-f4dbec50d298"
+    "espocrm": "5fbb4666-c4eb-4ca9-b3d0-e8ac2022c37d"
   },
   "verification_type": "numeric_tolerance",
   "verification_config": {
@@ -52,7 +52,7 @@
           "firstName": "Linda",
           "lastName": "Williams",
           "status": "Converted",
-          "converted_at": "2025-01-02"
+          "converted_at": "2025-01-06"
         },
         {
           "firstName": "Lisa",
@@ -64,103 +64,103 @@
           "firstName": "Charles",
           "lastName": "Martinez",
           "status": "Converted",
-          "converted_at": "2025-12-19"
+          "converted_at": "2025-12-23"
         },
         {
           "firstName": "Karen",
           "lastName": "Lewis",
           "status": "Converted",
-          "converted_at": "2025-10-25"
+          "converted_at": "2025-10-24"
         },
         {
-          "firstName": "Andrew",
-          "lastName": "Harris",
+          "firstName": "Lisa",
+          "lastName": "Williams",
           "status": "Converted",
-          "converted_at": "2025-12-19"
+          "converted_at": "2025-12-24"
+        },
+        {
+          "firstName": "Charles",
+          "lastName": "Martin",
+          "status": "In Process",
+          "converted_at": null
+        },
+        {
+          "firstName": "Anna",
+          "lastName": "Hill",
+          "status": "Converted",
+          "converted_at": "2025-08-21"
         },
         {
           "firstName": "Michael",
           "lastName": "Robinson",
-          "status": "Assigned",
-          "converted_at": null
-        },
-        {
-          "firstName": "Andrew",
-          "lastName": "Rodriguez",
           "status": "New",
           "converted_at": null
         },
         {
-          "firstName": "Steven",
-          "lastName": "Lee",
-          "status": "Assigned",
-          "converted_at": null
-        },
-        {
-          "firstName": "Charles",
-          "lastName": "Miller",
-          "status": "Assigned",
-          "converted_at": null
-        },
-        {
-          "firstName": "Maria",
-          "lastName": "Martin",
-          "status": "New",
-          "converted_at": null
-        },
-        {
-          "firstName": "Patricia",
-          "lastName": "Lee",
-          "status": "Converted",
-          "converted_at": "2025-12-12"
-        },
-        {
-          "firstName": "Sarah",
+          "firstName": "Linda",
           "lastName": "King",
-          "status": "In Process",
-          "converted_at": null
-        },
-        {
-          "firstName": "Andrew",
-          "lastName": "Williams",
           "status": "Converted",
-          "converted_at": "2025-02-19"
+          "converted_at": "2025-05-08"
         },
         {
-          "firstName": "Steven",
-          "lastName": "Young",
+          "firstName": "Linda",
+          "lastName": "Hill",
           "status": "Converted",
-          "converted_at": "2025-12-01"
+          "converted_at": "2025-11-07"
         },
         {
-          "firstName": "Barbara",
+          "firstName": "Anna",
           "lastName": "Martin",
-          "status": "Assigned",
+          "status": "New",
           "converted_at": null
+        },
+        {
+          "firstName": "Helen",
+          "lastName": "White",
+          "status": "New",
+          "converted_at": null
+        },
+        {
+          "firstName": "Anthony",
+          "lastName": "Thomas",
+          "status": "Converted",
+          "converted_at": "2025-10-24"
         },
         {
           "firstName": "Richard",
-          "lastName": "King",
+          "lastName": "Thomas",
           "status": "Assigned",
           "converted_at": null
         },
         {
-          "firstName": "Karen",
-          "lastName": "Scott",
-          "status": "Converted",
-          "converted_at": "2025-01-11"
+          "firstName": "John",
+          "lastName": "Walker",
+          "status": "New",
+          "converted_at": null
         },
         {
-          "firstName": "Matthew",
-          "lastName": "Martinez",
-          "status": "In Process",
-          "converted_at": null
+          "firstName": "Thomas",
+          "lastName": "Young",
+          "status": "Converted",
+          "converted_at": "2025-01-22"
+        },
+        {
+          "firstName": "Lisa",
+          "lastName": "White",
+          "status": "Converted",
+          "converted_at": "2025-12-17"
+        },
+        {
+          "firstName": "David",
+          "lastName": "White",
+          "status": "Converted",
+          "converted_at": "2025-01-20"
         }
       ],
       "target_month": 12,
       "target_year": 2025,
       "month_name": "December",
-      "expected_count": 4
+      "expected_count": 3
     }
   }
 }

@@ -168,6 +168,60 @@ async def e2e_single_task():
     print(f"Session ID: {result.session_id}")
 
 
+async def seed_missing_templates():
+    """Generate and seed tasks for templates not yet in the catalog."""
+    from task_templates import generate_task_batch, DifficultyLevel
+    from task_runner import seed_task_batch, save_tasks
+
+    missing_templates = [
+        "espocrm_overdue_tasks",
+        "espocrm_contact_activity_summary",
+        "espocrm_case_resolution_time",
+        "espocrm_call_duration_analysis",
+        "cross_app_user_lookup",
+        "cross_app_announcement",
+    ]
+
+    # Generate one HARD task per missing template (6 tasks total)
+    tasks = generate_task_batch(
+        count=len(missing_templates),
+        difficulty=DifficultyLevel.HARD,
+        template_ids=missing_templates,
+        seed_start=500,
+    )
+
+    print(f"Generated {len(tasks)} tasks for missing templates:")
+    for t in tasks:
+        print(f"  {t.task_id} ({t.difficulty.name})")
+
+    seeded = await seed_task_batch(tasks, concurrency=2)
+    save_tasks(seeded)
+    print(f"\nSeeded and saved {len(seeded)} tasks.")
+
+
+async def reseed_date_tasks():
+    """Re-seed date-sensitive tasks after timezone boundary fix."""
+    from task_templates import (
+        instantiate_task, DifficultyLevel,
+        LeadConversionCountTemplate, OverdueTasksTemplate,
+    )
+    from task_runner import seed_task_batch, save_tasks
+
+    tasks = [
+        instantiate_task(LeadConversionCountTemplate(), DifficultyLevel.EXPERT, seed=103),
+        instantiate_task(LeadConversionCountTemplate(), DifficultyLevel.EXPERT, seed=403),
+        instantiate_task(OverdueTasksTemplate(), DifficultyLevel.HARD, seed=500),
+    ]
+
+    print(f"Re-generating {len(tasks)} date-sensitive tasks with TZ-safe dates:")
+    for t in tasks:
+        print(f"  {t.task_id}")
+
+    seeded = await seed_task_batch(tasks, concurrency=2)
+    save_tasks(seeded)
+    print(f"\nRe-seeded and saved {len(seeded)} tasks.")
+
+
 if __name__ == "__main__":
     # Uncomment the workflow you want to run:
 
@@ -178,4 +232,6 @@ if __name__ == "__main__":
     # Task generation pipeline
     # asyncio.run(generate_and_seed_tasks(count=16))
     # asyncio.run(run_full_benchmark(num_trials=8))
-    asyncio.run(e2e_single_task())
+    # asyncio.run(e2e_single_task())
+    # asyncio.run(reseed_date_tasks())
+    asyncio.run(run_full_benchmark(num_trials=4, task_concurrency=2, trial_concurrency=2))

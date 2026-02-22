@@ -1,132 +1,116 @@
 import json
-import os
-from collections import defaultdict
-from rich.console import Console
-from rich.table import Table
-from rich.panel import Panel
-from rich.text import Text
-from rich import box
 import sys
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker
+import pandas as pd
 
-def render_benchmark_visualization(results_file):
-    console = Console()
-    
-    if not os.path.exists(results_file):
-        console.print(f"[red]Error: Results file '{results_file}' not found.[/red]")
-        return
-        
-    with open(results_file, "r") as f:
-        data = json.load(f)
-        
-    results = data.get("results", [])
-    if not results:
-        console.print("[yellow]No benchmark results found in file.[/yellow]")
-        return
 
-    # Title Panel
-    title = Text("Plato Scale Templates Benchmark", justify="center", style="bold cyan")
-    console.print()
-    console.print(Panel(title, box=box.DOUBLE_EDGE, expand=False))
-    console.print()
+def load_results(*files):
+    """Load and merge results from one or more benchmark JSON files."""
+    rows = []
+    for path in files:
+        with open(path) as f:
+            data = json.load(f)
+        for res in data.get("results", []):
+            task = res.get("task", {})
+            task_id = task.get("task_id", "unknown")
+            # Extract numeric suffix as query id
+            parts = task_id.rsplit("_", 1)
+            qid = int(parts[-1]) if parts[-1].isdigit() else hash(task_id) % 10000
+            rows.append({
+                "query_id": qid,
+                "task_id": task_id,
+                "complexity": task.get("difficulty_name", "UNKNOWN"),
+                "pass_rate": res.get("pass_at_8", 0.0) * 100,
+            })
+    return pd.DataFrame(rows)
 
-    # Main Metrics Table
-    table = Table(
-        title="[bold]Per-Task Evaluation Results[/bold]", 
-        box=box.SIMPLE_HEAVY, 
-        header_style="bold magenta",
-        title_justify="left"
+
+def get_bar_color(rate):
+    """Return bar color based on discrete pass-rate bins."""
+    if rate <= 33:
+        return "#f27e20"   # orange
+    elif rate <= 75:
+        return "#a4ad31"   # olive / yellow
+    else:
+        return "#2ca05a"   # green
+
+
+def render_chart(df, output_path="benchmark_chart.png"):
+    df = df.sort_values("pass_rate", ascending=True).reset_index(drop=True)
+
+    n_queries = len(df)
+    avg_rate = df["pass_rate"].mean()
+
+    # --- figure --- ultra-wide panorama; scale width with query count
+    fig_w = max(35, n_queries * 1.8)
+    fig, ax = plt.subplots(figsize=(fig_w, 6))
+
+    colors = [get_bar_color(r) for r in df["pass_rate"]]
+    bars = ax.bar(
+        range(n_queries),
+        df["pass_rate"],
+        color=colors,
+        edgecolor="#333333",
+        linewidth=0.6,
+        zorder=3,
     )
-    
-    table.add_column("Task ID", style="cyan", no_wrap=True)
-    table.add_column("Difficulty", style="yellow")
-    table.add_column("Success Rate", justify="right")
-    table.add_column("Pass@1", justify="right")
-    table.add_column("Pass@4", justify="right")
-    table.add_column("Pass@8", justify="right")
 
-    difficulties = defaultdict(list)
-    templates = defaultdict(list)
-    k_vals = {"pass@1": [], "pass@4": [], "pass@8": []}
+    # --- title (two lines, centred, bold) ---
+    ax.set_title(
+        "dsl_verify_070\n"
+        f"{n_queries} queries | Avg pass rate: {avg_rate:.0f}%",
+        fontsize=14,
+        fontweight="bold",
+        loc="center",
+    )
 
-    for res in results:
-        task_info = res.get("task", {})
-        task_id = task_info.get("task_id", "Unknown")
-        diff = task_info.get("difficulty_name", "UNKNOWN")
-        passed = res.get("num_passed", 0)
-        total = res.get("num_trials", 1)
-        
-        # Color difficulty
-        diff_color = {
-            "EASY": "green", 
-            "MEDIUM": "blue", 
-            "HARD": "dark_orange", 
-            "EXPERT": "red"
-        }.get(diff, "white")
-        
-        styled_diff = f"[bold {diff_color}]{diff}[/]"
-        
-        # Color success
-        success_ratio = passed / total if total > 0 else 0
-        success_color = "green" if success_ratio == 1.0 else "red" if success_ratio == 0 else "yellow"
-        styled_success = f"[{success_color}]{passed}/{total}[/]"
-        
-        p1 = res.get("pass_at_1", 0.0)
-        p4 = res.get("pass_at_4", 0.0)
-        p8 = res.get("pass_at_8", 0.0)
-        
-        difficulties[diff].append(p1)
-        
-        # Group by template by stripping difficulty and seed from task_id
-        # e.g. espocrm_highest_value_opportunity_easy_000100 -> espocrm_highest_value_opportunity
-        parts = task_id.split('_')
-        # find the difficulty part and slice before it
-        template_id = task_id
-        for d in ["easy", "medium", "hard", "expert"]:
-            if d in parts:
-                idx = parts.index(d)
-                template_id = "_".join(parts[:idx])
-                break
-        templates[template_id].append(p1)
-        
-        k_vals["pass@1"].append(p1)
-        k_vals["pass@4"].append(p4)
-        k_vals["pass@8"].append(p8)
+    # --- axes ---
+    ax.set_ylabel("pass@8", fontsize=11)
+    ax.set_xlabel("Query ID (Complexity)", fontsize=11)
+    ax.set_ylim(0, 110)
+    ax.yaxis.set_major_locator(mticker.MultipleLocator(20))
 
-        # Color P@K
-        styled_p1 = f"[{'green' if p1 > 0 else 'red'}]{p1:.2f}[/]"
-        styled_p4 = f"[{'green' if p4 > 0 else 'red'}]{p4:.2f}[/]"
-        styled_p8 = f"[{'green' if p8 > 0 else 'red'}]{p8:.2f}[/]"
+    # x-tick labels: Q<id>\n(<complexity>)
+    tick_labels = [
+        f"Q{row.query_id}\n({row.complexity})" for row in df.itertuples()
+    ]
+    ax.set_xticks(range(n_queries))
+    ax.set_xticklabels(tick_labels, rotation=60, ha="right", fontsize=8)
 
-        table.add_row(task_id, styled_diff, styled_success, styled_p1, styled_p4, styled_p8)
+    # --- grid & reference lines ---
+    ax.yaxis.grid(True, linestyle=":", color="#cccccc", zorder=0)
+    ax.set_axisbelow(True)
 
-    console.print(table)
-    console.print()
+    ax.axhline(y=50, color="#f5c396", linestyle="--", linewidth=1, zorder=1)   # pale orange
+    ax.axhline(y=100, color="#8fd4a4", linestyle="--", linewidth=1, zorder=1)  # pale green
 
-    # Create Summary Tables
-    # 1. By Difficulty
-    diff_table = Table(box=box.MINIMAL_DOUBLE_HEAD, header_style="bold yellow", title="[bold]Aggregated by Difficulty[/bold]", title_justify="left")
-    diff_table.add_column("Difficulty Level")
-    diff_table.add_column("Avg Pass@1", justify="right")
-    diff_table.add_column("Tasks", justify="right")
-    
-    for diff, scores in difficulties.items():
-        avg = sum(scores) / len(scores)
-        diff_table.add_row(diff, f"{avg:.2f}", str(len(scores)))
-        
-    # 2. Overall
-    overall_table = Table(box=box.MINIMAL_DOUBLE_HEAD, header_style="bold green", title="[bold]Overall Performance[/bold]", title_justify="left")
-    overall_table.add_column("Metric")
-    overall_table.add_column("Average", justify="right")
-    
-    for k, scores in k_vals.items():
-        if scores:
-            avg = sum(scores) / len(scores)
-            overall_table.add_row(k.capitalize(), f"{avg:.3f}")
-            
-    # Print them side by side or sequentially
-    console.print(diff_table)
-    console.print(overall_table)
+    # --- bar labels ---
+    for bar, rate in zip(bars, df["pass_rate"]):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            bar.get_height() + 1.5,
+            f"{rate:.0f}%",
+            ha="center",
+            va="bottom",
+            fontsize=8,
+            fontweight="bold",
+        )
+
+    fig.tight_layout()
+    fig.savefig(output_path, dpi=150)
+    plt.close(fig)
+    print(f"Chart saved to {output_path}")
+
 
 if __name__ == "__main__":
-    file_path = sys.argv[1] if len(sys.argv) > 1 else "benchmark_results.json"
-    render_benchmark_visualization(file_path)
+    files = sys.argv[1:] if len(sys.argv) > 1 else [
+        "benchmark_results.json",
+        "expert_benchmark_results.json",
+    ]
+    existing = [f for f in files if __import__("os").path.exists(f)]
+    if not existing:
+        print(f"No results files found: {files}")
+        sys.exit(1)
+    df = load_results(*existing)
+    render_chart(df)

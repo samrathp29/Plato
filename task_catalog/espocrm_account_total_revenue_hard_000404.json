@@ -1,0 +1,208 @@
+{
+  "task_id": "espocrm_account_total_revenue_hard_000404",
+  "template_id": "espocrm_account_total_revenue",
+  "difficulty": 3,
+  "difficulty_name": "HARD",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. Among accounts that have at least 3 opportunities, which account has the highest total opportunity value? Return ONLY the account name as plain text.",
+  "expected_answer": "Quantum Enterprises",
+  "answer_format": "string",
+  "datagen_commands": [
+    "Delete ALL existing Opportunity records from the EspoCRM database.",
+    "Please create the following test data for the CRM:\n\n## Task: Account Total Revenue\n\n## Context\nCreate accounts and opportunities.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Project Management Tool\",\n    \"amount\": 8116163,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Supply Chain Optimization\",\n    \"amount\": 4833849,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Load Balancing Solution\",\n    \"amount\": 8993021,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Workflow Automation Suite\",\n    \"amount\": 3805728,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Database Migration Service\",\n    \"amount\": 2896086,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Infrastructure Modernization\",\n    \"amount\": 1742541,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Edge Computing Deployment\",\n    \"amount\": 8597369,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Content Delivery Network\",\n    \"amount\": 2407231,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Chatbot Implementation\",\n    \"amount\": 9121718,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Inventory Management Solution\",\n    \"amount\": 1208141,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Security Compliance Audit\",\n    \"amount\": 9751526,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Accounting Software Upgrade\",\n    \"amount\": 7832276,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Business Intelligence Dashboard\",\n    \"amount\": 3864533,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - CRM Customization Package\",\n    \"amount\": 791717,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Compliance Framework Setup\",\n    \"amount\": 1937684,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Performance Tuning Project\",\n    \"amount\": 4901511,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - HR Management System\",\n    \"amount\": 4748450,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - Document Management System\",\n    \"amount\": 7351633,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - Consulting Engagement\",\n    \"amount\": 4304100,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - DevOps Pipeline Implementation\",\n    \"amount\": 3828758,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Disaster Recovery Setup\",\n    \"amount\": 8404439,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Premium Support Contract\",\n    \"amount\": 7457591,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Video Conferencing Setup\",\n    \"amount\": 2108399,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Unified Communications Setup\",\n    \"amount\": 2773753,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Backup & Recovery Service\",\n    \"amount\": 2825566,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Digital Transformation Initiative\",\n    \"amount\": 8148657,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Training & Onboarding Program\",\n    \"amount\": 9981848,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Data Warehouse Setup\",\n    \"amount\": 8384036,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Solutions\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "f59a48e6-9d3c-4c59-8792-91175e9f1a14"
+  },
+  "verification_type": "exact",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 404,
+    "params": {
+      "accounts": [
+        "Quantum Enterprises",
+        "Vanguard Solutions",
+        "Stellar Systems",
+        "Dynamo Corp",
+        "Synapse Dynamics",
+        "Jasper Solutions"
+      ],
+      "opportunities": [
+        {
+          "name": "Quantum Enterprises - Project Management Tool",
+          "account": "Quantum Enterprises",
+          "amount": 8116163,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Quantum Enterprises - Supply Chain Optimization",
+          "account": "Quantum Enterprises",
+          "amount": 4833849,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Quantum Enterprises - Load Balancing Solution",
+          "account": "Quantum Enterprises",
+          "amount": 8993021,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Quantum Enterprises - Workflow Automation Suite",
+          "account": "Quantum Enterprises",
+          "amount": 3805728,
+          "stage": "Prospecting"
+        },
+        {
+          "name": "Quantum Enterprises - Database Migration Service",
+          "account": "Quantum Enterprises",
+          "amount": 2896086,
+          "stage": "Negotiation/Review"
+        },
+        {
+          "name": "Quantum Enterprises - Infrastructure Modernization",
+          "account": "Quantum Enterprises",
+          "amount": 1742541,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Vanguard Solutions - Edge Computing Deployment",
+          "account": "Vanguard Solutions",
+          "amount": 8597369,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Vanguard Solutions - Content Delivery Network",
+          "account": "Vanguard Solutions",
+          "amount": 2407231,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Vanguard Solutions - Chatbot Implementation",
+          "account": "Vanguard Solutions",
+          "amount": 9121718,
+          "stage": "Negotiation/Review"
+        },
+        {
+          "name": "Stellar Systems - Inventory Management Solution",
+          "account": "Stellar Systems",
+          "amount": 1208141,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Stellar Systems - Security Compliance Audit",
+          "account": "Stellar Systems",
+          "amount": 9751526,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Stellar Systems - Accounting Software Upgrade",
+          "account": "Stellar Systems",
+          "amount": 7832276,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Stellar Systems - Business Intelligence Dashboard",
+          "account": "Stellar Systems",
+          "amount": 3864533,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Stellar Systems - CRM Customization Package",
+          "account": "Stellar Systems",
+          "amount": 791717,
+          "stage": "Needs Analysis"
+        },
+        {
+          "name": "Stellar Systems - Compliance Framework Setup",
+          "account": "Stellar Systems",
+          "amount": 1937684,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Stellar Systems - Performance Tuning Project",
+          "account": "Stellar Systems",
+          "amount": 4901511,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Dynamo Corp - HR Management System",
+          "account": "Dynamo Corp",
+          "amount": 4748450,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Dynamo Corp - Document Management System",
+          "account": "Dynamo Corp",
+          "amount": 7351633,
+          "stage": "Needs Analysis"
+        },
+        {
+          "name": "Dynamo Corp - Consulting Engagement",
+          "account": "Dynamo Corp",
+          "amount": 4304100,
+          "stage": "Needs Analysis"
+        },
+        {
+          "name": "Synapse Dynamics - DevOps Pipeline Implementation",
+          "account": "Synapse Dynamics",
+          "amount": 3828758,
+          "stage": "Proposal/Price Quote"
+        },
+        {
+          "name": "Synapse Dynamics - Disaster Recovery Setup",
+          "account": "Synapse Dynamics",
+          "amount": 8404439,
+          "stage": "Value Proposition"
+        },
+        {
+          "name": "Synapse Dynamics - Premium Support Contract",
+          "account": "Synapse Dynamics",
+          "amount": 7457591,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Synapse Dynamics - Video Conferencing Setup",
+          "account": "Synapse Dynamics",
+          "amount": 2108399,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Synapse Dynamics - Unified Communications Setup",
+          "account": "Synapse Dynamics",
+          "amount": 2773753,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Synapse Dynamics - Backup & Recovery Service",
+          "account": "Synapse Dynamics",
+          "amount": 2825566,
+          "stage": "Closed Won"
+        },
+        {
+          "name": "Jasper Solutions - Digital Transformation Initiative",
+          "account": "Jasper Solutions",
+          "amount": 8148657,
+          "stage": "Qualification"
+        },
+        {
+          "name": "Jasper Solutions - Training & Onboarding Program",
+          "account": "Jasper Solutions",
+          "amount": 9981848,
+          "stage": "Closed Lost"
+        },
+        {
+          "name": "Jasper Solutions - Data Warehouse Setup",
+          "account": "Jasper Solutions",
+          "amount": 8384036,
+          "stage": "Closed Lost"
+        }
+      ],
+      "target_account": "Quantum Enterprises",
+      "target_total": 30387388
+    }
+  }
+}

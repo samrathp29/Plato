@@ -30,3 +30,6 @@ htmlcov/
 
 # mypy
 .mypy_cache/
+
+# Benchmark results (keep benchmark JSON files tracked for submission)
+*.webp

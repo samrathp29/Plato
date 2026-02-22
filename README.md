@@ -4,7 +4,7 @@ This repository implements a **Scalable Task Generation Pipeline** for the Plato
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 Ensure you have Python 3.12+ and `uv` installed.
 
@@ -20,87 +20,71 @@ uv sync
 # DATAGEN_USER_EMAIL=...
 # DATAGEN_PLATO_API_KEY=...
 
-# 3. Generate 1 task, seed it in datagen, and execute a benchmark:
+# 3. Generate and seed tasks into sandbox environments
 uv run python main.py
 
-# 4. Demonstrate true difficulty by running an EXPERT & CROSS_APP benchmark (4 tasks x 8 trials):
+# 4. Run a benchmark (4 tasks x 8 trials, Expert/Hard + Cross-App):
 uv run python run_expert_benchmark.py --trials 8 --concurrency 2
 ```
 
-Other available scripts for evaluation:
+Other available scripts:
 ```bash
-# Evaluate the Standout CLI visualize dashboard for Expert Benchmark
+# Visualize benchmark results
 uv run python visualize_benchmark.py expert_benchmark_results.json
-# Run local offline validation of all 12 templates and 48 difficulties
+
+# List all registered templates
 uv run python -c "from task_templates import TEMPLATE_REGISTRY; print(f'Loaded {len(TEMPLATE_REGISTRY)} templates.')"
 
-# Run unit tests on the verification functions
+# Run unit tests on verification functions
 uv run pytest test_verifiers.py
 ```
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
-The system is separated into three core modules that cleanly abstract the lifecycle of an AI evaluation benchmark:
+The system is separated into three core modules:
 
 1. **Task Engine** (`task_templates.py`):
-   - **Template Registry:** Contains 12 distinct `TaskTemplate` classes spanning Single-App (ESPoCRM) and Cross-App (ESPoCRM + Mattermost) flows.
+   - **Template Registry:** 12 distinct `TaskTemplate` classes spanning Single-App (ESPoCRM) and Cross-App (ESPoCRM + Mattermost) flows.
    - **Data Generators:** Each template dynamically yields parameters (`generate_params`), seeding commands (`build_datagen_commands`), ground truth (`extract_answer`), and the prompt (`build_prompt`).
-   - **Verifiers:** Automated scripts that evaluate LLM output against the ground zero truth via exact match, numeric tolerance, or set comprehensions.
+   - **Verifiers:** Evaluate agent output against ground truth via exact match, numeric tolerance, or set comparison.
 
 2. **Benchmark Orchestrator** (`task_runner.py`):
-   - Contains routines to asynchronously `seed_task_data` using the `DatagenSession` and dispatch `run_single_trial` via `WorldsClient`. 
-   - Exposes Pass@K metrics computations taking into unbiased estimation matrices. 
-   - State management: Tasks are gracefully serialized to the `task_catalog/*.json` to avoid expensive re-seeding operations if tests fail mid-flight.
+   - Asynchronously seeds task data using `DatagenSession` and dispatches trials via `WorldsClient`.
+   - Computes Pass@K metrics using unbiased estimation.
+   - Tasks are serialized to `task_catalog/*.json` to avoid re-seeding if trials fail mid-run.
 
-3. **Entry Layer** (`main.py`):
-   - Exposes clean interfaces like `generate_and_seed_tasks(count=N)` and `run_full_benchmark(num_trials=K)`.
+3. **Entry Points**:
+   - `main.py` — Task generation and data seeding workflows (`generate_and_seed_tasks`, `seed_missing_templates`, `e2e_single_task`).
+   - `run_expert_benchmark.py` — End-to-end benchmark: generates tasks, seeds data, runs trials, and reports Pass@K results.
 
 ---
 
-## 🎯 Alignment Check (Success Criteria)
-
-This project was built with intense focus on the 6 evaluation criteria outlined in `TASK.md`:
+## Alignment with Success Criteria
 
 ### 1. Scalability
-*How scalable is this?*
-Highly scalable. The `generate_task_batch(count=N)` orchestrator randomly selects from the 12 templates and assigns stochastic values (e.g., randomized contact names from a pool, varied amounts ranging into the millions, customized dates). It can produce computationally infinite variations from the base templates automatically.
+`generate_task_batch(count=N)` selects from 12 templates and assigns stochastic parameters (randomized names, varied amounts, customized dates), producing arbitrarily many unique task variations.
 
 ### 2. Difficulty
-*Do frontier models struggle to solve these tasks (i.e., pass@8 < 100%)?*
-Yes. The difficulty is scaled linearly across 4 enumerations (`EASY`, `MEDIUM`, `HARD`, `EXPERT`) by leveraging 3 axes:
-1. **Indirection Layers**: Prompts iterate from direct value questions (EASY) to multi-hop resolutions (EXPERT requires 4+ hops of reasoning).
-2. **Distractor Volume**: At higher difficulties, generated parameters inject significantly more noise variables (e.g., adding dozens of "dummy" activities or overlapping data bounds) requiring intense filtration logic by the AI agent.
-3. **Cross-App Logic**: Harder scenarios orchestrate relationships that break boundaries, e.g., mapping a CRM Opportunity to an internal Chat (Mattermost) channel based on secondary criteria. 
+Difficulty scales across 4 levels (`EASY`, `MEDIUM`, `HARD`, `EXPERT`) along three axes:
+- **Indirection:** Direct value lookups (EASY) to multi-hop reasoning chains (EXPERT requires 4+ hops).
+- **Distractors:** Higher difficulties inject more noise records requiring careful filtering.
+- **Cross-App Logic:** Harder scenarios require bridging ESPoCRM and Mattermost data via shared identifiers.
 
 ### 3. Realistic
-*Do the tasks correspond to things people may actually use it for?*
-Absolutely. In the real world, RevOps teams, Sales Engineers, and Support Reps frequently use language that demands cross-referencing capabilities (e.g., *"What is the Mattermost username of the rep who closed our highest value opportunity this month?"*). Templates span core competencies like calculating revenue sums, SLA escalations, lead conversions, and task audits tracking real economic indicators.
+Templates model real business workflows: revenue aggregation, SLA escalation tracking, lead conversion analysis, task audits — the kind of cross-referencing RevOps and Support teams do daily.
 
 ### 4. Objective
-*The correctness of the task should be indisputable and not tied to preference.*
-The system operates on an "Answers First, Sandboxes Second" model. A discrete answer (`ground_truth`) is mathematically computed *during* the parameter generation phase, well before any sandbox is launched. Output extraction strips AI conversational tokens and enforces programmatic verification using localized operators (`set_equals`, `numeric_tolerance`), eliminating all subjectivity.
+Ground truth is computed deterministically during parameter generation, before any sandbox is launched. Verification uses programmatic operators (`set_equals`, `numeric_tolerance`, exact match) with no subjective judgment.
 
 ### 5. Unambiguous
-*The task should not have multiple correct answers.*
-All internal `generate_params()` logic explicitly forces unique bounds. For instance, the `CallDurationAnalysisTemplate` intentionally manipulates the final array to assure the "target_user" strictly outweighs the `max_other` by a guaranteed magnitude, circumventing ties. 
+`generate_params()` logic enforces unique answers — e.g., ensuring target values strictly exceed all others by a guaranteed margin to prevent ties.
 
 ### 6. Diversity
-*Do the generated tasks cover a wide breadth of skills?*
-The implemented task ecosystem (`TEMPLATE_REGISTRY`) features 12 templates exercising a full matrix of tool-use and navigational capacities:
-- **Aggregation** (Finding maxes, sums, or grouping queries)
-- **Math/Arithmetic** (Calculating elapsed metric times like Case SLA)
-- **Data Filtering** (Filtering leads spanning a temporal gap block)
-- **Cross-App** (Bridging disjoint databases across CRM + Mattermost platforms via linked identifiers)
-- **Listing/Set Matching** (Compiling rosters and cross-referencing multi-array intersections)
-
----
-
-## 💡 Ways This Implementation Stands Out
-
-* **Idempotent Seeding Logic:** Automatically manages active limits by gracefully scrubbing tables (`Delete ALL existing Lead records`) prior to inserting payload batches. This averts cross-pollination leaks typical with persistence layers.
-* **Extensive Error Handling & Graceful Fault Logging:** Deep usage of `asyncio.Semaphore` bounded parallelisms ensures API gateways resist rate limit exhaustion (HTTP 429).
-* **Robust JSON Extraction (Helpers):** An extremely resilient regex/backwards-scanning JSON extractor guarantees the test results are decoupled from AI formatting "waffling".
-* **Rich Visualizations:** Ships with a standalone visualizer to pretty-print evaluation diagnostics. 
-* **Verified Completeness** Tested end-to-end generating tasks, seeding Datagen simulators, processing Chrome telemetry, and capturing exact performance statistics natively. 
+12 templates cover a full matrix of agent capabilities:
+- **Aggregation** — max, sum, group-by queries
+- **Math/Arithmetic** — elapsed time calculations, SLA metrics
+- **Data Filtering** — temporal and conditional filtering
+- **Cross-App** — bridging CRM + Mattermost via linked identifiers
+- **Listing/Set Matching** — roster compilation, multi-set intersection

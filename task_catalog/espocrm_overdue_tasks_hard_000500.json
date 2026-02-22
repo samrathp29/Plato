@@ -1,0 +1,241 @@
+{
+  "task_id": "espocrm_overdue_tasks_hard_000500",
+  "template_id": "espocrm_overdue_tasks",
+  "difficulty": 3,
+  "difficulty_name": "HARD",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. Among all users, find the one named Nancy Clark. List their tasks that are overdue (due date before today and status is not 'Completed'). Return ONLY a JSON list of task names.",
+  "expected_answer": [
+    "Review feedback"
+  ],
+  "answer_format": "json_list",
+  "datagen_commands": [
+    "Delete ALL existing Task records from the EspoCRM database.",
+    "Please create the following test data for the CRM:\n\n## Task: Overdue Tasks\n\n## Context\nCreate tasks with assigned users and due dates.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Update CRM records\",\n    \"dateEnd\": \"2026-08-16\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Complete onboarding\",\n    \"dateEnd\": \"2026-12-11\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"File quarterly report\",\n    \"dateEnd\": \"2026-07-16\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Review feedback\",\n    \"dateEnd\": \"2025-02-21\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Send proposal\",\n    \"dateEnd\": \"2026-07-19\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Audit data entry\",\n    \"dateEnd\": \"2026-12-24\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Nancy Clark\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Prepare presentation\",\n    \"dateEnd\": \"2026-09-22\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Finalize budget\",\n    \"dateEnd\": \"2025-05-22\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Review contract\",\n    \"dateEnd\": \"2026-10-13\",\n    \"status\": \"Completed\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Follow up with client\",\n    \"dateEnd\": \"2026-10-24\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Plan meeting agenda\",\n    \"dateEnd\": \"2026-09-16\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Send reminder email\",\n    \"dateEnd\": \"2026-08-16\",\n    \"status\": \"Completed\",\n    \"assignedUserName\": \"Thomas Young\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Schedule demo\",\n    \"dateEnd\": \"2025-03-22\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Prepare report\",\n    \"dateEnd\": \"2026-07-22\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Update documentation\",\n    \"dateEnd\": \"2026-11-18\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 15\",\n    \"dateEnd\": \"2026-08-05\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 16\",\n    \"dateEnd\": \"2025-01-10\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 17\",\n    \"dateEnd\": \"2026-11-20\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Charles Robinson\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 18\",\n    \"dateEnd\": \"2025-03-24\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 19\",\n    \"dateEnd\": \"2026-09-19\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 20\",\n    \"dateEnd\": \"2026-10-05\",\n    \"status\": \"Not Started\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 21\",\n    \"dateEnd\": \"2026-11-07\",\n    \"status\": \"Completed\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 22\",\n    \"dateEnd\": \"2026-09-08\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 23\",\n    \"dateEnd\": \"2025-06-09\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"Daniel Thomas\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 24\",\n    \"dateEnd\": \"2025-05-25\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"John Miller\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 25\",\n    \"dateEnd\": \"2026-11-06\",\n    \"status\": \"Completed\",\n    \"assignedUserName\": \"John Miller\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 26\",\n    \"dateEnd\": \"2026-10-23\",\n    \"status\": \"Completed\",\n    \"assignedUserName\": \"John Miller\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 27\",\n    \"dateEnd\": \"2025-03-16\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"John Miller\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 28\",\n    \"dateEnd\": \"2025-01-06\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"John Miller\"\n  },\n  {\n    \"entity_type\": \"Task\",\n    \"name\": \"Task 29\",\n    \"dateEnd\": \"2026-12-24\",\n    \"status\": \"Started\",\n    \"assignedUserName\": \"John Miller\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "42f9617b-d326-44db-b638-9cb2976dc0d4"
+  },
+  "verification_type": "set_equals",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 500,
+    "params": {
+      "users": [
+        {
+          "first_name": "Nancy",
+          "last_name": "Clark"
+        },
+        {
+          "first_name": "Thomas",
+          "last_name": "Young"
+        },
+        {
+          "first_name": "Charles",
+          "last_name": "Robinson"
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Thomas"
+        },
+        {
+          "first_name": "John",
+          "last_name": "Miller"
+        }
+      ],
+      "tasks": [
+        {
+          "name": "Update CRM records",
+          "due_date": "2026-08-16",
+          "status": "Not Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "Complete onboarding",
+          "due_date": "2026-12-11",
+          "status": "Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "File quarterly report",
+          "due_date": "2026-07-16",
+          "status": "Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "Review feedback",
+          "due_date": "2025-02-21",
+          "status": "Not Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "Send proposal",
+          "due_date": "2026-07-19",
+          "status": "Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "Audit data entry",
+          "due_date": "2026-12-24",
+          "status": "Started",
+          "assigned_to": "Nancy Clark"
+        },
+        {
+          "name": "Prepare presentation",
+          "due_date": "2026-09-22",
+          "status": "Started",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Finalize budget",
+          "due_date": "2025-05-22",
+          "status": "Started",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Review contract",
+          "due_date": "2026-10-13",
+          "status": "Completed",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Follow up with client",
+          "due_date": "2026-10-24",
+          "status": "Not Started",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Plan meeting agenda",
+          "due_date": "2026-09-16",
+          "status": "Started",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Send reminder email",
+          "due_date": "2026-08-16",
+          "status": "Completed",
+          "assigned_to": "Thomas Young"
+        },
+        {
+          "name": "Schedule demo",
+          "due_date": "2025-03-22",
+          "status": "Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Prepare report",
+          "due_date": "2026-07-22",
+          "status": "Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Update documentation",
+          "due_date": "2026-11-18",
+          "status": "Not Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Task 15",
+          "due_date": "2026-08-05",
+          "status": "Not Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Task 16",
+          "due_date": "2025-01-10",
+          "status": "Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Task 17",
+          "due_date": "2026-11-20",
+          "status": "Not Started",
+          "assigned_to": "Charles Robinson"
+        },
+        {
+          "name": "Task 18",
+          "due_date": "2025-03-24",
+          "status": "Started",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 19",
+          "due_date": "2026-09-19",
+          "status": "Not Started",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 20",
+          "due_date": "2026-10-05",
+          "status": "Not Started",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 21",
+          "due_date": "2026-11-07",
+          "status": "Completed",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 22",
+          "due_date": "2026-09-08",
+          "status": "Started",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 23",
+          "due_date": "2025-06-09",
+          "status": "Started",
+          "assigned_to": "Daniel Thomas"
+        },
+        {
+          "name": "Task 24",
+          "due_date": "2025-05-25",
+          "status": "Started",
+          "assigned_to": "John Miller"
+        },
+        {
+          "name": "Task 25",
+          "due_date": "2026-11-06",
+          "status": "Completed",
+          "assigned_to": "John Miller"
+        },
+        {
+          "name": "Task 26",
+          "due_date": "2026-10-23",
+          "status": "Completed",
+          "assigned_to": "John Miller"
+        },
+        {
+          "name": "Task 27",
+          "due_date": "2025-03-16",
+          "status": "Started",
+          "assigned_to": "John Miller"
+        },
+        {
+          "name": "Task 28",
+          "due_date": "2025-01-06",
+          "status": "Started",
+          "assigned_to": "John Miller"
+        },
+        {
+          "name": "Task 29",
+          "due_date": "2026-12-24",
+          "status": "Started",
+          "assigned_to": "John Miller"
+        }
+      ],
+      "target_user": {
+        "first_name": "Nancy",
+        "last_name": "Clark"
+      },
+      "overdue_task_names": [
+        "Review feedback"
+      ]
+    }
+  }
+}

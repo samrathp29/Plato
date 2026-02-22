@@ -169,6 +169,86 @@ def _extract_answer_text(output: str) -> str:
     return text
 
 
+def _extract_last_line_text(output: str) -> str:
+    """Extract and clean the last non-empty line from agent output."""
+    if not output:
+        return ""
+    lines = [l.strip() for l in output.strip().split('\n') if l.strip()]
+    if not lines:
+        return ""
+    return _extract_answer_text(lines[-1])
+
+
+def _extract_json_from_output(output: str, expected_type: type = None):
+    """Try to extract a JSON value from verbose agent output.
+
+    Attempts in order:
+    1. json.loads on the full output
+    2. Extract from ```json ... ``` code blocks
+    3. Find [...] or {...} patterns in the text
+    4. Try the last non-empty line
+    Returns parsed JSON or None.
+    """
+    if not output:
+        return None
+
+    # 1. Direct parse
+    try:
+        parsed = json.loads(output.strip())
+        if expected_type is None or isinstance(parsed, expected_type):
+            return parsed
+    except (json.JSONDecodeError, ValueError):
+        pass
+
+    # 2. Code block extraction (```json ... ``` or ``` ... ```)
+    code_block_patterns = [
+        r'```json\s*([\s\S]*?)```',
+        r'```\s*([\s\S]*?)```',
+    ]
+    for pattern in code_block_patterns:
+        matches = re.findall(pattern, output)
+        for match in reversed(matches):  # prefer last code block
+            try:
+                parsed = json.loads(match.strip())
+                if expected_type is None or isinstance(parsed, expected_type):
+                    return parsed
+            except (json.JSONDecodeError, ValueError):
+                continue
+
+    # 3. Find JSON array [...] or object {...} in text
+    if expected_type is list or expected_type is None:
+        array_matches = re.findall(r'\[[\s\S]*?\]', output)
+        for match in reversed(array_matches):
+            try:
+                parsed = json.loads(match)
+                if isinstance(parsed, list):
+                    return parsed
+            except (json.JSONDecodeError, ValueError):
+                continue
+
+    if expected_type is dict or expected_type is None:
+        obj_matches = re.findall(r'\{[\s\S]*?\}', output)
+        for match in reversed(obj_matches):
+            try:
+                parsed = json.loads(match)
+                if isinstance(parsed, dict):
+                    return parsed
+            except (json.JSONDecodeError, ValueError):
+                continue
+
+    # 4. Try last line
+    last_line = _extract_last_line_text(output)
+    if last_line:
+        try:
+            parsed = json.loads(last_line)
+            if expected_type is None or isinstance(parsed, expected_type):
+                return parsed
+        except (json.JSONDecodeError, ValueError):
+            pass
+
+    return None
+
+
 def verify_exact(output: str | None, expected: Any, config: dict[str, Any]) -> bool:
     if output is None:
         return False
@@ -198,29 +278,66 @@ def verify_numeric_tolerance(output: str | None, expected: Any, config: dict[str
     if output is None:
         return False
     tolerance = config.get("tolerance", 0.01)
+
+    def _check_num(text: str) -> bool | None:
+        """Try to parse a number from text and compare. Returns bool or None if unparseable."""
+        cleaned = re.sub(r'[^0-9.\-]', '', text)
+        if not cleaned:
+            return None
+        try:
+            output_num = float(cleaned)
+            expected_num = float(expected)
+            if expected_num == 0:
+                return abs(output_num) <= tolerance
+            return abs(output_num - expected_num) / abs(expected_num) <= tolerance
+        except (ValueError, TypeError):
+            return None
+
+    # Try last line first (agents often put the final answer on the last line)
+    last_line = _extract_last_line_text(output)
+    if last_line:
+        result = _check_num(last_line)
+        if result is True:
+            return True
+
+    # Try full output (only useful for short outputs)
     answer = _extract_answer_text(output)
-    try:
-        output_num = float(re.sub(r'[^0-9.\-]', '', answer))
-        expected_num = float(expected)
-        if expected_num == 0:
-            return abs(output_num) <= tolerance
-        return abs(output_num - expected_num) / abs(expected_num) <= tolerance
-    except (ValueError, TypeError):
-        return False
+    if len(answer) < 50:
+        result = _check_num(answer)
+        if result is not None:
+            return result
+
+    return False
 
 
 def verify_set_equals(output: str | None, expected: Any, config: dict[str, Any]) -> bool:
     if output is None:
         return False
     case_sensitive = config.get("case_sensitive", False)
-    try:
-        output_list = json.loads(output)
-        if not isinstance(output_list, list):
-            return False
-    except json.JSONDecodeError:
-        output_list = [s.strip() for s in output.split(',')]
-
     expected_list = expected if isinstance(expected, list) else [expected]
+
+    # Try to extract a JSON list from the output (handles code blocks, embedded JSON, etc.)
+    output_list = _extract_json_from_output(output, expected_type=list)
+
+    if output_list is None:
+        # Fallback: try last line as JSON
+        last_line = _extract_last_line_text(output)
+        if last_line:
+            try:
+                parsed = json.loads(last_line)
+                if isinstance(parsed, list):
+                    output_list = parsed
+            except (json.JSONDecodeError, ValueError):
+                pass
+
+    if output_list is None:
+        # Final fallback: comma-separated splitting (only on short outputs)
+        # Use raw output (not _extract_answer_text which strips commas)
+        raw = output.strip()
+        if len(raw) < 500:
+            output_list = [s.strip().strip('"\'*_`') for s in raw.split(',')]
+        else:
+            return False
 
     if case_sensitive:
         return set(str(x).strip() for x in output_list) == set(str(x).strip() for x in expected_list)
@@ -232,11 +349,9 @@ def verify_contains_all(output: str | None, expected: Any, config: dict[str, Any
     if output is None or not isinstance(expected, dict):
         return False
     case_sensitive = config.get("case_sensitive", False)
-    try:
-        output_data = json.loads(output)
-        if not isinstance(output_data, dict):
-            return False
-    except json.JSONDecodeError:
+
+    output_data = _extract_json_from_output(output, expected_type=dict)
+    if output_data is None:
         return False
 
     for key, value in expected.items():
@@ -256,8 +371,12 @@ def verify_json_field(output: str | None, expected: Any, config: dict[str, Any])
         return False
     field_path = config.get("field_path", "")
     case_sensitive = config.get("case_sensitive", False)
+
+    data = _extract_json_from_output(output)
+    if data is None:
+        return False
+
     try:
-        data = json.loads(output)
         for key in field_path.split('.'):
             if isinstance(data, dict):
                 data = data[key]
@@ -268,7 +387,7 @@ def verify_json_field(output: str | None, expected: Any, config: dict[str, Any])
         if case_sensitive:
             return str(data).strip() == str(expected).strip()
         return _normalize_string(str(data)) == _normalize_string(str(expected))
-    except (json.JSONDecodeError, KeyError, IndexError, ValueError, TypeError):
+    except (KeyError, IndexError, ValueError, TypeError):
         return False
 
 
@@ -605,7 +724,7 @@ class LeadConversionCountTemplate(TaskTemplate):
             is_converted = rng.random() < 0.5
             if is_converted:
                 month = target_month if rng.random() < 0.4 else rng.randint(1, 12)
-                day = rng.randint(1, 28)
+                day = rng.randint(5, 25)  # avoid month boundaries (UTC→local TZ shift)
                 converted_at = f"{target_year}-{month:02d}-{day:02d}"
                 if month == target_month:
                     converted_in_range += 1
@@ -678,9 +797,9 @@ class OverdueTasksTemplate(TaskTemplate):
                 tname = next(name_iter, f"Task {len(tasks)}")
                 is_overdue = rng.random() < 0.4
                 if is_overdue:
-                    due = f"2025-{rng.randint(1,6):02d}-{rng.randint(1,28):02d}"
+                    due = f"2025-{rng.randint(1,6):02d}-{rng.randint(5,25):02d}"
                 else:
-                    due = f"2026-{rng.randint(6,12):02d}-{rng.randint(1,28):02d}"
+                    due = f"2026-{rng.randint(6,12):02d}-{rng.randint(5,25):02d}"
                 status = rng.choice(["Not Started", "Started"]) if is_overdue else rng.choice(["Not Started", "Started", "Completed"])
                 assigned_to = f"{user['first_name']} {user['last_name']}"
                 tasks.append({"name": tname, "due_date": due, "status": status, "assigned_to": assigned_to})
@@ -811,8 +930,8 @@ class CaseResolutionTimeTemplate(TaskTemplate):
 
         for i in range(num_cases):
             month = target_month if rng.random() < 0.5 else rng.randint(1, 12)
-            day_start = rng.randint(1, 20)
-            days_to_resolve = rng.randint(1, 15)
+            day_start = rng.randint(5, 18)  # avoid month boundaries (UTC→local TZ shift)
+            days_to_resolve = rng.randint(1, 8)
             created = f"{target_year}-{month:02d}-{day_start:02d}"
             resolved_day = min(day_start + days_to_resolve, 28)
             resolved = f"{target_year}-{month:02d}-{resolved_day:02d}"

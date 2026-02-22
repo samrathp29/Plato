@@ -1,0 +1,116 @@
+{
+  "task_id": "cross_app_team_roster_hard_000402",
+  "template_id": "cross_app_team_roster",
+  "difficulty": 3,
+  "difficulty_name": "HARD",
+  "simulators": [
+    "espocrm",
+    "mattermost"
+  ],
+  "prompt": "You are using EspoCRM and Mattermost. Find the team \"Vertex Team\" in the CRM. Get the email addresses of all team members. Match those emails to Mattermost users. Return ONLY a JSON list of their Mattermost usernames.",
+  "expected_answer": [
+    "andrew.white",
+    "anthony.lewis",
+    "linda.thomas",
+    "matthew.wright",
+    "patricia.walker",
+    "sarah.clark"
+  ],
+  "answer_format": "json_list",
+  "datagen_commands": [
+    "Please create the following test data for the CRM:\n\n## Task: Cross App Team Roster - CRM\n\n## Context\nCreate users and a team in CRM.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"White\",\n    \"emailAddress\": \"andrew.white@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Thomas\",\n    \"emailAddress\": \"linda.thomas@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Clark\",\n    \"emailAddress\": \"sarah.clark@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Lewis\",\n    \"emailAddress\": \"anthony.lewis@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Wright\",\n    \"emailAddress\": \"matthew.wright@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Walker\",\n    \"emailAddress\": \"patricia.walker@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"richard.garcia@techcorp.com\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Smith\",\n    \"emailAddress\": \"anna.smith@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"barbara.martin@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Harris\",\n    \"emailAddress\": \"thomas.harris@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"King\",\n    \"emailAddress\": \"steven.king@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"Team\",\n    \"name\": \"Vertex Team\",\n    \"members\": [\n      \"Andrew White\",\n      \"Linda Thomas\",\n      \"Sarah Clark\",\n      \"Anthony Lewis\",\n      \"Matthew Wright\",\n      \"Patricia Walker\"\n    ]\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+    "Please create the following test data for the CRM:\n\n## Task: Cross App Team Roster - Mattermost\n\n## Context\nCreate Mattermost users.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"andrew.white\",\n    \"email\": \"andrew.white@innovate.io\",\n    \"first_name\": \"Andrew\",\n    \"last_name\": \"White\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"linda.thomas\",\n    \"email\": \"linda.thomas@primesystems.org\",\n    \"first_name\": \"Linda\",\n    \"last_name\": \"Thomas\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"sarah.clark\",\n    \"email\": \"sarah.clark@cloudnine.io\",\n    \"first_name\": \"Sarah\",\n    \"last_name\": \"Clark\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"anthony.lewis\",\n    \"email\": \"anthony.lewis@globalinc.net\",\n    \"first_name\": \"Anthony\",\n    \"last_name\": \"Lewis\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"matthew.wright\",\n    \"email\": \"matthew.wright@innovate.io\",\n    \"first_name\": \"Matthew\",\n    \"last_name\": \"Wright\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"patricia.walker\",\n    \"email\": \"patricia.walker@cloudnine.io\",\n    \"first_name\": \"Patricia\",\n    \"last_name\": \"Walker\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"richard.garcia\",\n    \"email\": \"richard.garcia@techcorp.com\",\n    \"first_name\": \"Richard\",\n    \"last_name\": \"Garcia\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"anna.smith\",\n    \"email\": \"anna.smith@innovate.io\",\n    \"first_name\": \"Anna\",\n    \"last_name\": \"Smith\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"barbara.martin\",\n    \"email\": \"barbara.martin@primesystems.org\",\n    \"first_name\": \"Barbara\",\n    \"last_name\": \"Martin\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"thomas.harris\",\n    \"email\": \"thomas.harris@cloudnine.io\",\n    \"first_name\": \"Thomas\",\n    \"last_name\": \"Harris\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"steven.king\",\n    \"email\": \"steven.king@primesystems.org\",\n    \"first_name\": \"Steven\",\n    \"last_name\": \"King\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "b11a3f9f-d569-47df-87f6-593941f46a1a",
+    "mattermost": "30a50a20-51e7-483a-a1ab-5441988fbb4b"
+  },
+  "verification_type": "set_equals",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 402,
+    "params": {
+      "team_name": "Vertex Team",
+      "team_members": [
+        {
+          "first_name": "Andrew",
+          "last_name": "White",
+          "email": "andrew.white@innovate.io",
+          "mattermost_username": "andrew.white"
+        },
+        {
+          "first_name": "Linda",
+          "last_name": "Thomas",
+          "email": "linda.thomas@primesystems.org",
+          "mattermost_username": "linda.thomas"
+        },
+        {
+          "first_name": "Sarah",
+          "last_name": "Clark",
+          "email": "sarah.clark@cloudnine.io",
+          "mattermost_username": "sarah.clark"
+        },
+        {
+          "first_name": "Anthony",
+          "last_name": "Lewis",
+          "email": "anthony.lewis@globalinc.net",
+          "mattermost_username": "anthony.lewis"
+        },
+        {
+          "first_name": "Matthew",
+          "last_name": "Wright",
+          "email": "matthew.wright@innovate.io",
+          "mattermost_username": "matthew.wright"
+        },
+        {
+          "first_name": "Patricia",
+          "last_name": "Walker",
+          "email": "patricia.walker@cloudnine.io",
+          "mattermost_username": "patricia.walker"
+        }
+      ],
+      "other_users": [
+        {
+          "first_name": "Richard",
+          "last_name": "Garcia",
+          "email": "richard.garcia@techcorp.com",
+          "mattermost_username": "richard.garcia"
+        },
+        {
+          "first_name": "Anna",
+          "last_name": "Smith",
+          "email": "anna.smith@innovate.io",
+          "mattermost_username": "anna.smith"
+        },
+        {
+          "first_name": "Barbara",
+          "last_name": "Martin",
+          "email": "barbara.martin@primesystems.org",
+          "mattermost_username": "barbara.martin"
+        },
+        {
+          "first_name": "Thomas",
+          "last_name": "Harris",
+          "email": "thomas.harris@cloudnine.io",
+          "mattermost_username": "thomas.harris"
+        },
+        {
+          "first_name": "Steven",
+          "last_name": "King",
+          "email": "steven.king@primesystems.org",
+          "mattermost_username": "steven.king"
+        }
+      ],
+      "expected_usernames": [
+        "andrew.white",
+        "anthony.lewis",
+        "linda.thomas",
+        "matthew.wright",
+        "patricia.walker",
+        "sarah.clark"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "task_id": "cross_app_escalation_chain_expert_000401",
+  "template_id": "cross_app_escalation_chain",
+  "difficulty": 4,
+  "difficulty_name": "EXPERT",
+  "simulators": [
+    "espocrm",
+    "mattermost"
+  ],
+  "prompt": "You are using EspoCRM and Mattermost. Find all open cases in the CRM. Locate the case \"Case-2185\" and determine the assigned user. Find that user in Mattermost via email match. Search their posts for any mention of this case number. Return ONLY the channel name where the escalation message was posted.",
+  "expected_answer": "general",
+  "answer_format": "string",
+  "datagen_commands": [
+    "Please create the following test data for the CRM:\n\n## Task: Escalation Chain - CRM\n\n## Context\nCreate users and a case.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"linda.martin@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Anderson\",\n    \"emailAddress\": \"sarah.anderson@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"patricia.garcia@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Martinez\",\n    \"emailAddress\": \"andrew.martinez@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Allen\",\n    \"emailAddress\": \"john.allen@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Daniel\",\n    \"lastName\": \"Lewis\",\n    \"emailAddress\": \"daniel.lewis@techcorp.com\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Jackson\",\n    \"emailAddress\": \"richard.jackson@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"Case\",\n    \"name\": \"Case-2185\",\n    \"status\": \"Open\",\n    \"assignedUserName\": \"Linda Martin\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+    "Please create the following test data for the CRM:\n\n## Task: Escalation Chain - Mattermost\n\n## Context\nCreate Mattermost users.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"linda.martin\",\n    \"email\": \"linda.martin@innovate.io\",\n    \"first_name\": \"Linda\",\n    \"last_name\": \"Martin\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"sarah.anderson\",\n    \"email\": \"sarah.anderson@globalinc.net\",\n    \"first_name\": \"Sarah\",\n    \"last_name\": \"Anderson\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"patricia.garcia\",\n    \"email\": \"patricia.garcia@globalinc.net\",\n    \"first_name\": \"Patricia\",\n    \"last_name\": \"Garcia\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"andrew.martinez\",\n    \"email\": \"andrew.martinez@primesystems.org\",\n    \"first_name\": \"Andrew\",\n    \"last_name\": \"Martinez\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"john.allen\",\n    \"email\": \"john.allen@globalinc.net\",\n    \"first_name\": \"John\",\n    \"last_name\": \"Allen\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"daniel.lewis\",\n    \"email\": \"daniel.lewis@techcorp.com\",\n    \"first_name\": \"Daniel\",\n    \"last_name\": \"Lewis\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"richard.jackson\",\n    \"email\": \"richard.jackson@cloudnine.io\",\n    \"first_name\": \"Richard\",\n    \"last_name\": \"Jackson\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+    "In Mattermost, as user linda.martin, post the following message to #general: \"Escalation: Case-2185 has been assigned to me for review. Will update by EOD.\""
+  ],
+  "artifact_ids": {
+    "espocrm": "bdbfbfea-7c6e-4a3f-b93f-0a2d9bac7f25",
+    "mattermost": "2d2ad6aa-04ee-48ff-96f3-27f812689d0a"
+  },
+  "verification_type": "exact",
+  "verification_config": {
+    "case_sensitive": false
+  },
+  "metadata": {
+    "seed": 401,
+    "params": {
+      "users": [
+        {
+          "first_name": "Linda",
+          "last_name": "Martin",
+          "email": "linda.martin@innovate.io",
+          "mattermost_username": "linda.martin"
+        },
+        {
+          "first_name": "Sarah",
+          "last_name": "Anderson",
+          "email": "sarah.anderson@globalinc.net",
+          "mattermost_username": "sarah.anderson"
+        },
+        {
+          "first_name": "Patricia",
+          "last_name": "Garcia",
+          "email": "patricia.garcia@globalinc.net",
+          "mattermost_username": "patricia.garcia"
+        },
+        {
+          "first_name": "Andrew",
+          "last_name": "Martinez",
+          "email": "andrew.martinez@primesystems.org",
+          "mattermost_username": "andrew.martinez"
+        },
+        {
+          "first_name": "John",
+          "last_name": "Allen",
+          "email": "john.allen@globalinc.net",
+          "mattermost_username": "john.allen"
+        },
+        {
+          "first_name": "Daniel",
+          "last_name": "Lewis",
+          "email": "daniel.lewis@techcorp.com",
+          "mattermost_username": "daniel.lewis"
+        },
+        {
+          "first_name": "Richard",
+          "last_name": "Jackson",
+          "email": "richard.jackson@cloudnine.io",
+          "mattermost_username": "richard.jackson"
+        }
+      ],
+      "target_user": {
+        "first_name": "Linda",
+        "last_name": "Martin",
+        "email": "linda.martin@innovate.io",
+        "mattermost_username": "linda.martin"
+      },
+      "case_name": "Case-2185",
+      "mm_message": "Escalation: Case-2185 has been assigned to me for review. Will update by EOD.",
+      "mm_channel": "general"
+    }
+  }
+}

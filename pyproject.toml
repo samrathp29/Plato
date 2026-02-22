@@ -5,6 +5,8 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "matplotlib>=3.10.8",
+    "pandas>=3.0.1",
     "plato-sdk-v2>=2.12.2",
     "pytest>=9.0.2",
     "python-dotenv>=1.2.1",

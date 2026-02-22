@@ -154,9 +154,7 @@ await run_chonos_session("Give me a json list in the format of [{\"name\": \"<na
 
 # Deliverables
 
-The ideal output is a list of tasks and verifiers (as defined at the top).
-
-![image.png](attachment:ee6fdb6c-2de3-497c-b5c7-f7ee1bd84aea:image.png)
+The ideal output is a list of tasks and verifiers (as defined at the top). (refer to pass@n.webp)
 
 It is also useful to provide a pass@N rate for the tasks to see something like this.
 

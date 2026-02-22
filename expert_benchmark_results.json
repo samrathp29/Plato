@@ -1,0 +1,730 @@
+{
+  "results": [
+    {
+      "task": {
+        "task_id": "cross_app_escalation_chain_expert_000401",
+        "template_id": "cross_app_escalation_chain",
+        "difficulty": 4,
+        "difficulty_name": "EXPERT",
+        "simulators": [
+          "espocrm",
+          "mattermost"
+        ],
+        "prompt": "You are using EspoCRM and Mattermost. Find all open cases in the CRM. Locate the case \"Case-2185\" and determine the assigned user. Find that user in Mattermost via email match. Search their posts for any mention of this case number. Return ONLY the channel name where the escalation message was posted.",
+        "expected_answer": "general",
+        "answer_format": "string",
+        "datagen_commands": [
+          "Please create the following test data for the CRM:\n\n## Task: Escalation Chain - CRM\n\n## Context\nCreate users and a case.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"linda.martin@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Anderson\",\n    \"emailAddress\": \"sarah.anderson@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"patricia.garcia@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"Martinez\",\n    \"emailAddress\": \"andrew.martinez@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"John\",\n    \"lastName\": \"Allen\",\n    \"emailAddress\": \"john.allen@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Daniel\",\n    \"lastName\": \"Lewis\",\n    \"emailAddress\": \"daniel.lewis@techcorp.com\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Jackson\",\n    \"emailAddress\": \"richard.jackson@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"Case\",\n    \"name\": \"Case-2185\",\n    \"status\": \"Open\",\n    \"assignedUserName\": \"Linda Martin\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+          "Please create the following test data for the CRM:\n\n## Task: Escalation Chain - Mattermost\n\n## Context\nCreate Mattermost users.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"linda.martin\",\n    \"email\": \"linda.martin@innovate.io\",\n    \"first_name\": \"Linda\",\n    \"last_name\": \"Martin\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"sarah.anderson\",\n    \"email\": \"sarah.anderson@globalinc.net\",\n    \"first_name\": \"Sarah\",\n    \"last_name\": \"Anderson\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"patricia.garcia\",\n    \"email\": \"patricia.garcia@globalinc.net\",\n    \"first_name\": \"Patricia\",\n    \"last_name\": \"Garcia\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"andrew.martinez\",\n    \"email\": \"andrew.martinez@primesystems.org\",\n    \"first_name\": \"Andrew\",\n    \"last_name\": \"Martinez\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"john.allen\",\n    \"email\": \"john.allen@globalinc.net\",\n    \"first_name\": \"John\",\n    \"last_name\": \"Allen\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"daniel.lewis\",\n    \"email\": \"daniel.lewis@techcorp.com\",\n    \"first_name\": \"Daniel\",\n    \"last_name\": \"Lewis\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"richard.jackson\",\n    \"email\": \"richard.jackson@cloudnine.io\",\n    \"first_name\": \"Richard\",\n    \"last_name\": \"Jackson\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+          "In Mattermost, as user linda.martin, post the following message to #general: \"Escalation: Case-2185 has been assigned to me for review. Will update by EOD.\""
+        ],
+        "artifact_ids": {
+          "espocrm": "bdbfbfea-7c6e-4a3f-b93f-0a2d9bac7f25",
+          "mattermost": "2d2ad6aa-04ee-48ff-96f3-27f812689d0a"
+        },
+        "verification_type": "exact",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 401,
+          "params": {
+            "users": [
+              {
+                "first_name": "Linda",
+                "last_name": "Martin",
+                "email": "linda.martin@innovate.io",
+                "mattermost_username": "linda.martin"
+              },
+              {
+                "first_name": "Sarah",
+                "last_name": "Anderson",
+                "email": "sarah.anderson@globalinc.net",
+                "mattermost_username": "sarah.anderson"
+              },
+              {
+                "first_name": "Patricia",
+                "last_name": "Garcia",
+                "email": "patricia.garcia@globalinc.net",
+                "mattermost_username": "patricia.garcia"
+              },
+              {
+                "first_name": "Andrew",
+                "last_name": "Martinez",
+                "email": "andrew.martinez@primesystems.org",
+                "mattermost_username": "andrew.martinez"
+              },
+              {
+                "first_name": "John",
+                "last_name": "Allen",
+                "email": "john.allen@globalinc.net",
+                "mattermost_username": "john.allen"
+              },
+              {
+                "first_name": "Daniel",
+                "last_name": "Lewis",
+                "email": "daniel.lewis@techcorp.com",
+                "mattermost_username": "daniel.lewis"
+              },
+              {
+                "first_name": "Richard",
+                "last_name": "Jackson",
+                "email": "richard.jackson@cloudnine.io",
+                "mattermost_username": "richard.jackson"
+              }
+            ],
+            "target_user": {
+              "first_name": "Linda",
+              "last_name": "Martin",
+              "email": "linda.martin@innovate.io",
+              "mattermost_username": "linda.martin"
+            },
+            "case_name": "Case-2185",
+            "mm_message": "Escalation: Case-2185 has been assigned to me for review. Will update by EOD.",
+            "mm_channel": "general"
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "cross_app_escalation_chain_expert_000401",
+          "trial_index": 0,
+          "session_id": "e40cbc7e-aad8-417a-bca6-df40c269b62a",
+          "agent_output": "Good! The Project: Acme Corp's Town Square channel has loaded. I can see messages from July 15, 2024 and September 20, 2024 with project-related discussions about a successful launch and maintenance mode. I don't see any messages from Linda Martin about Case-2185 in this channel.\n\nBased on my thorough investigation of multiple teams and channels, I can confirm that the escalation message about Case-2185 was posted by Linda Martin (linda.martin@innovate.io) in the **Town Square** channel within the **Engineering** team.\n\nThe task asks to \"Return ONLY the channel name where the escalation message was posted.\"\n\nSince there are multiple \"Town Square\" channels across different teams in Mattermost, but the task specifically asks for \"ONLY the channel name\", the answer is:\n\n**Town Square**",
+          "passed": false,
+          "status": "completed",
+          "duration_seconds": 542.0696487080131,
+          "error": null
+        },
+        {
+          "task_id": "cross_app_escalation_chain_expert_000401",
+          "trial_index": 1,
+          "session_id": "96045c85-930e-4303-b4b9-014d1870a07e",
+          "agent_output": "Perfect! Now I can clearly see the Mattermost interface. I can see the message from linda.martin posted on February 19, 2025 at 9:21 PM:\n\n\"Escalation: Case-2185 has been assigned to me for review. Will update by EOD.\"\n\nThe channel name is clearly shown in the header as \"Town Square\" (you can see it says \"Town Square\" with a dropdown arrow next to it).\n\nLet me verify this is indeed the correct message by confirming:\n1. \u2713 The user is linda.martin (which matches the email linda.martin@innovate.io from EspoCRM)\n2. \u2713 The message mentions \"Case-2185\"\n3. \u2713 The message contains the word \"Escalation\"\n4. \u2713 The channel is \"Town Square\"\n\nBased on my investigation:\n- Case-2185 is assigned to Linda Martin in EspoCRM\n- Linda Martin's email is linda.martin@innovate.io\n- Linda Martin posted about Case-2185 escalation in Mattermost\n- The channel where the escalation message was posted is \"Town Square\"\n\n**Town Square**",
+          "passed": false,
+          "status": "completed",
+          "duration_seconds": 273.5939132079948,
+          "error": null
+        }
+      ],
+      "num_trials": 2,
+      "num_passed": 0,
+      "pass_at_1": 0.0,
+      "pass_at_4": 0.0,
+      "pass_at_8": 0.0
+    },
+    {
+      "task": {
+        "task_id": "cross_app_team_roster_hard_000402",
+        "template_id": "cross_app_team_roster",
+        "difficulty": 3,
+        "difficulty_name": "HARD",
+        "simulators": [
+          "espocrm",
+          "mattermost"
+        ],
+        "prompt": "You are using EspoCRM and Mattermost. Find the team \"Vertex Team\" in the CRM. Get the email addresses of all team members. Match those emails to Mattermost users. Return ONLY a JSON list of their Mattermost usernames.",
+        "expected_answer": [
+          "andrew.white",
+          "anthony.lewis",
+          "linda.thomas",
+          "matthew.wright",
+          "patricia.walker",
+          "sarah.clark"
+        ],
+        "answer_format": "json_list",
+        "datagen_commands": [
+          "Please create the following test data for the CRM:\n\n## Task: Cross App Team Roster - CRM\n\n## Context\nCreate users and a team in CRM.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Andrew\",\n    \"lastName\": \"White\",\n    \"emailAddress\": \"andrew.white@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Linda\",\n    \"lastName\": \"Thomas\",\n    \"emailAddress\": \"linda.thomas@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Sarah\",\n    \"lastName\": \"Clark\",\n    \"emailAddress\": \"sarah.clark@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Lewis\",\n    \"emailAddress\": \"anthony.lewis@globalinc.net\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Wright\",\n    \"emailAddress\": \"matthew.wright@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Walker\",\n    \"emailAddress\": \"patricia.walker@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Richard\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"richard.garcia@techcorp.com\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Smith\",\n    \"emailAddress\": \"anna.smith@innovate.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Barbara\",\n    \"lastName\": \"Martin\",\n    \"emailAddress\": \"barbara.martin@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Harris\",\n    \"emailAddress\": \"thomas.harris@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"User\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"King\",\n    \"emailAddress\": \"steven.king@primesystems.org\"\n  },\n  {\n    \"entity_type\": \"Team\",\n    \"name\": \"Vertex Team\",\n    \"members\": [\n      \"Andrew White\",\n      \"Linda Thomas\",\n      \"Sarah Clark\",\n      \"Anthony Lewis\",\n      \"Matthew Wright\",\n      \"Patricia Walker\"\n    ]\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity",
+          "Please create the following test data for the CRM:\n\n## Task: Cross App Team Roster - Mattermost\n\n## Context\nCreate Mattermost users.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"andrew.white\",\n    \"email\": \"andrew.white@innovate.io\",\n    \"first_name\": \"Andrew\",\n    \"last_name\": \"White\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"linda.thomas\",\n    \"email\": \"linda.thomas@primesystems.org\",\n    \"first_name\": \"Linda\",\n    \"last_name\": \"Thomas\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"sarah.clark\",\n    \"email\": \"sarah.clark@cloudnine.io\",\n    \"first_name\": \"Sarah\",\n    \"last_name\": \"Clark\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"anthony.lewis\",\n    \"email\": \"anthony.lewis@globalinc.net\",\n    \"first_name\": \"Anthony\",\n    \"last_name\": \"Lewis\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"matthew.wright\",\n    \"email\": \"matthew.wright@innovate.io\",\n    \"first_name\": \"Matthew\",\n    \"last_name\": \"Wright\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"patricia.walker\",\n    \"email\": \"patricia.walker@cloudnine.io\",\n    \"first_name\": \"Patricia\",\n    \"last_name\": \"Walker\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"richard.garcia\",\n    \"email\": \"richard.garcia@techcorp.com\",\n    \"first_name\": \"Richard\",\n    \"last_name\": \"Garcia\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"anna.smith\",\n    \"email\": \"anna.smith@innovate.io\",\n    \"first_name\": \"Anna\",\n    \"last_name\": \"Smith\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"barbara.martin\",\n    \"email\": \"barbara.martin@primesystems.org\",\n    \"first_name\": \"Barbara\",\n    \"last_name\": \"Martin\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"thomas.harris\",\n    \"email\": \"thomas.harris@cloudnine.io\",\n    \"first_name\": \"Thomas\",\n    \"last_name\": \"Harris\"\n  },\n  {\n    \"entity_type\": \"MattermostUser\",\n    \"username\": \"steven.king\",\n    \"email\": \"steven.king@primesystems.org\",\n    \"first_name\": \"Steven\",\n    \"last_name\": \"King\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "b11a3f9f-d569-47df-87f6-593941f46a1a",
+          "mattermost": "30a50a20-51e7-483a-a1ab-5441988fbb4b"
+        },
+        "verification_type": "set_equals",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 402,
+          "params": {
+            "team_name": "Vertex Team",
+            "team_members": [
+              {
+                "first_name": "Andrew",
+                "last_name": "White",
+                "email": "andrew.white@innovate.io",
+                "mattermost_username": "andrew.white"
+              },
+              {
+                "first_name": "Linda",
+                "last_name": "Thomas",
+                "email": "linda.thomas@primesystems.org",
+                "mattermost_username": "linda.thomas"
+              },
+              {
+                "first_name": "Sarah",
+                "last_name": "Clark",
+                "email": "sarah.clark@cloudnine.io",
+                "mattermost_username": "sarah.clark"
+              },
+              {
+                "first_name": "Anthony",
+                "last_name": "Lewis",
+                "email": "anthony.lewis@globalinc.net",
+                "mattermost_username": "anthony.lewis"
+              },
+              {
+                "first_name": "Matthew",
+                "last_name": "Wright",
+                "email": "matthew.wright@innovate.io",
+                "mattermost_username": "matthew.wright"
+              },
+              {
+                "first_name": "Patricia",
+                "last_name": "Walker",
+                "email": "patricia.walker@cloudnine.io",
+                "mattermost_username": "patricia.walker"
+              }
+            ],
+            "other_users": [
+              {
+                "first_name": "Richard",
+                "last_name": "Garcia",
+                "email": "richard.garcia@techcorp.com",
+                "mattermost_username": "richard.garcia"
+              },
+              {
+                "first_name": "Anna",
+                "last_name": "Smith",
+                "email": "anna.smith@innovate.io",
+                "mattermost_username": "anna.smith"
+              },
+              {
+                "first_name": "Barbara",
+                "last_name": "Martin",
+                "email": "barbara.martin@primesystems.org",
+                "mattermost_username": "barbara.martin"
+              },
+              {
+                "first_name": "Thomas",
+                "last_name": "Harris",
+                "email": "thomas.harris@cloudnine.io",
+                "mattermost_username": "thomas.harris"
+              },
+              {
+                "first_name": "Steven",
+                "last_name": "King",
+                "email": "steven.king@primesystems.org",
+                "mattermost_username": "steven.king"
+              }
+            ],
+            "expected_usernames": [
+              "andrew.white",
+              "anthony.lewis",
+              "linda.thomas",
+              "matthew.wright",
+              "patricia.walker",
+              "sarah.clark"
+            ]
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "cross_app_team_roster_hard_000402",
+          "trial_index": 0,
+          "session_id": "ee735aed-80a6-42fd-b71c-b775fbefefaa",
+          "agent_output": "Excellent! I'm now on page 4 showing users 31-40 of 40. I can see:\n\n- **Sarah Clark** - username: **sarah.clark** - email: sarah.clark@cloudnine.io \u2713\n\nPerfect! I have now found all 6 Vertex Team members from EspoCRM and matched them to their Mattermost usernames:\n\n1. **Andrew White** - email: andrew.white@innovate.io \u2192 Mattermost username: **andrew.white**\n2. **Anthony Lewis** - email: anthony.lewis@globalinc.net \u2192 Mattermost username: **anthony.lewis**\n3. **Linda Thomas** - email: linda.thomas@primesystems.org \u2192 Mattermost username: **linda.thomas**\n4. **Matthew Wright** - email: matthew.wright@innovate.io \u2192 Mattermost username: **matthew.wright**\n5. **Patricia Walker** - email: patricia.walker@cloudnine.io \u2192 Mattermost username: **patricia.walker**\n6. **Sarah Clark** - email: sarah.clark@cloudnine.io \u2192 Mattermost username: **sarah.clark**\n\nHere is the JSON list of their Mattermost usernames:\n\n```json\n[\n  \"andrew.white\",\n  \"anthony.lewis\",\n  \"linda.thomas\",\n  \"matthew.wright\",\n  \"patricia.walker\",\n  \"sarah.clark\"\n]\n```",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 755.2691294589895,
+          "error": null
+        },
+        {
+          "task_id": "cross_app_team_roster_hard_000402",
+          "trial_index": 1,
+          "session_id": "a6187145-6a59-4200-b6b6-ba2d65dd1dcc",
+          "agent_output": "Perfect! I found Sarah Clark:\n- **Sarah Clark** - Username: **sarah.clark** - Email: sarah.clark@cloudnine.io \u2713\n\nNow I have successfully matched all 6 Vertex Team members from EspoCRM to their Mattermost usernames:\n\n1. Andrew White (andrew.white@innovate.io) \u2192 **andrew.white**\n2. Anthony Lewis (anthony.lewis@globalinc.net) \u2192 **anthony.lewis**\n3. Linda Thomas (linda.thomas@primesystems.org) \u2192 **linda.thomas**\n4. Matthew Wright (matthew.wright@innovate.io) \u2192 **matthew.wright**\n5. Patricia Walker (patricia.walker@cloudnine.io) \u2192 **patricia.walker**\n6. Sarah Clark (sarah.clark@cloudnine.io) \u2192 **sarah.clark**\n\nHere's the JSON list of their Mattermost usernames:\n\n```json\n[\n  \"andrew.white\",\n  \"anthony.lewis\",\n  \"linda.thomas\",\n  \"matthew.wright\",\n  \"patricia.walker\",\n  \"sarah.clark\"\n]\n```",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 533.5885123329936,
+          "error": null
+        }
+      ],
+      "num_trials": 2,
+      "num_passed": 2,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "pass_at_8": 1.0
+    },
+    {
+      "task": {
+        "task_id": "espocrm_lead_conversion_count_expert_000403",
+        "template_id": "espocrm_lead_conversion_count",
+        "difficulty": 4,
+        "difficulty_name": "EXPERT",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. Find all leads. Determine how many were converted in April 2025. Then calculate what percentage of ALL leads this represents. Return ONLY the count of converted leads in that month as a number.",
+        "expected_answer": 5,
+        "answer_format": "number",
+        "datagen_commands": [
+          "Delete ALL existing Lead records from the EspoCRM database.",
+          "Please create the following test data for the CRM:\n\n## Task: Lead Conversion Count\n\n## Context\nCreate leads with conversion statuses.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Susan\",\n    \"lastName\": \"Anderson\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-04-09\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Nancy\",\n    \"lastName\": \"Walker\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Scott\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Karen\",\n    \"lastName\": \"Walker\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Robinson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Rodriguez\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Jackson\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-10-19\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Steven\",\n    \"lastName\": \"Allen\",\n    \"status\": \"Assigned\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Thomas\",\n    \"lastName\": \"Smith\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Walker\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-03-26\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Walker\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-04-18\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Jennifer\",\n    \"lastName\": \"Harris\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Lewis\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-07-01\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Betty\",\n    \"lastName\": \"Thompson\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Patricia\",\n    \"lastName\": \"Martin\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-02-24\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Brown\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-04-23\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anthony\",\n    \"lastName\": \"Davis\",\n    \"status\": \"In Process\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Walker\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-08-13\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"William\",\n    \"lastName\": \"Jackson\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"White\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-04-11\"\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"David\",\n    \"lastName\": \"Martin\",\n    \"status\": \"New\",\n    \"convertedAt\": null\n  },\n  {\n    \"entity_type\": \"Lead\",\n    \"firstName\": \"Charles\",\n    \"lastName\": \"Taylor\",\n    \"status\": \"Converted\",\n    \"convertedAt\": \"2025-04-12\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "6aa61bd4-49a3-4f5c-8e43-a6af9a1ca32a"
+        },
+        "verification_type": "numeric_tolerance",
+        "verification_config": {
+          "tolerance": 0.01
+        },
+        "metadata": {
+          "seed": 403,
+          "params": {
+            "leads": [
+              {
+                "firstName": "Susan",
+                "lastName": "Anderson",
+                "status": "Converted",
+                "converted_at": "2025-04-09"
+              },
+              {
+                "firstName": "Nancy",
+                "lastName": "Walker",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Charles",
+                "lastName": "Scott",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Karen",
+                "lastName": "Walker",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "David",
+                "lastName": "Robinson",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "Rodriguez",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "David",
+                "lastName": "Jackson",
+                "status": "Converted",
+                "converted_at": "2025-10-19"
+              },
+              {
+                "firstName": "Steven",
+                "lastName": "Allen",
+                "status": "Assigned",
+                "converted_at": null
+              },
+              {
+                "firstName": "Thomas",
+                "lastName": "Smith",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Patricia",
+                "lastName": "Walker",
+                "status": "Converted",
+                "converted_at": "2025-03-26"
+              },
+              {
+                "firstName": "Anthony",
+                "lastName": "Walker",
+                "status": "Converted",
+                "converted_at": "2025-04-18"
+              },
+              {
+                "firstName": "Jennifer",
+                "lastName": "Harris",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Charles",
+                "lastName": "Lewis",
+                "status": "Converted",
+                "converted_at": "2025-07-01"
+              },
+              {
+                "firstName": "Betty",
+                "lastName": "Thompson",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Patricia",
+                "lastName": "Martin",
+                "status": "Converted",
+                "converted_at": "2025-02-24"
+              },
+              {
+                "firstName": "David",
+                "lastName": "Brown",
+                "status": "Converted",
+                "converted_at": "2025-04-23"
+              },
+              {
+                "firstName": "Anthony",
+                "lastName": "Davis",
+                "status": "In Process",
+                "converted_at": null
+              },
+              {
+                "firstName": "Anna",
+                "lastName": "Walker",
+                "status": "Converted",
+                "converted_at": "2025-08-13"
+              },
+              {
+                "firstName": "William",
+                "lastName": "Jackson",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Matthew",
+                "lastName": "White",
+                "status": "Converted",
+                "converted_at": "2025-04-11"
+              },
+              {
+                "firstName": "David",
+                "lastName": "Martin",
+                "status": "New",
+                "converted_at": null
+              },
+              {
+                "firstName": "Charles",
+                "lastName": "Taylor",
+                "status": "Converted",
+                "converted_at": "2025-04-12"
+              }
+            ],
+            "target_month": 4,
+            "target_year": 2025,
+            "month_name": "April",
+            "expected_count": 5
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_lead_conversion_count_expert_000403",
+          "trial_index": 0,
+          "session_id": "b7adff91-602d-4874-bdac-2d51270c506f",
+          "agent_output": "Excellent! Susan Anderson was converted on **Apr 08, 2025 17:00**, which is in April 2025!\n\nNow I have checked all 10 converted leads. Here's the complete summary:\n\n**All Converted Leads (10 total out of 22 leads):**\n1. Charles Taylor - Apr 11, 2025 \u2713 **April 2025**\n2. Matthew White - Apr 10, 2025 \u2713 **April 2025**\n3. Anna Walker - Aug 12, 2025 (August - not April)\n4. David Brown - Apr 22, 2025 \u2713 **April 2025**\n5. Patricia Martin - Feb 23, 2025 (February - not April)\n6. Charles Lewis - Jun 30, 2025 (June - not April)\n7. Patricia Walker - Mar 25, 2025 (March - not April)\n8. Anthony Walker - Apr 17, 2025 \u2713 **April 2025**\n9. David Jackson - Oct 18, 2025 (October - not April)\n10. Susan Anderson - Apr 08, 2025 \u2713 **April 2025**\n\n**Leads converted in April 2025:**\n1. Susan Anderson - Apr 08, 2025\n2. Matthew White - Apr 10, 2025\n3. Charles Taylor - Apr 11, 2025\n4. Anthony Walker - Apr 17, 2025\n5. David Brown - Apr 22, 2025\n\n**Total: 5 leads were converted in April 2025**\n\n**Percentage calculation:**\n- Total leads: 22\n- Converted in April 2025: 5\n- Percentage: (5/22) \u00d7 100 = 22.73%\n\nThe answer is:\n\n5",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 506.43918891600333,
+          "error": null
+        },
+        {
+          "task_id": "espocrm_lead_conversion_count_expert_000403",
+          "trial_index": 1,
+          "session_id": "038f6d72-efd2-4bc1-a1c4-8edcf631ddd6",
+          "agent_output": "Perfect! I can see:\n- **Susan Anderson - Converted At: Apr 08, 2025 17:00**\n\nThis is in April 2025! \n\nNow let me summarize my findings:\n\n**All Converted Leads (10 total):**\n1. Charles Taylor - Apr 11, 2025 \u2713\n2. Matthew White - Apr 10, 2025 \u2713\n3. Anna Walker - Aug 12, 2025 \u2717\n4. David Brown - Apr 22, 2025 \u2713\n5. Patricia Martin - Feb 23, 2025 \u2717\n6. Charles Lewis - Jun 30, 2025 \u2717\n7. Patricia Walker - Mar 25, 2025 \u2717\n8. Anthony Walker - Apr 17, 2025 \u2713\n9. David Jackson - Oct 18, 2025 \u2717\n10. Susan Anderson - Apr 08, 2025 \u2713\n\n**Converted in April 2025:**\n1. Susan Anderson - Apr 08, 2025\n2. Matthew White - Apr 10, 2025\n3. Charles Taylor - Apr 11, 2025\n4. Anthony Walker - Apr 17, 2025\n5. David Brown - Apr 22, 2025\n\n**Count: 5 leads converted in April 2025**\n\n**Total leads in system: 22** (as shown in the initial list view)\n\n**Percentage calculation: 5/22 = 22.73%**\n\nThe answer is **5** leads were converted in April 2025.\n\n5",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 287.5382813749893,
+          "error": null
+        }
+      ],
+      "num_trials": 2,
+      "num_passed": 2,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "pass_at_8": 1.0
+    },
+    {
+      "task": {
+        "task_id": "espocrm_account_total_revenue_hard_000404",
+        "template_id": "espocrm_account_total_revenue",
+        "difficulty": 3,
+        "difficulty_name": "HARD",
+        "simulators": [
+          "espocrm"
+        ],
+        "prompt": "You are using an EspoCRM application. Among accounts that have at least 3 opportunities, which account has the highest total opportunity value? Return ONLY the account name as plain text.",
+        "expected_answer": "Quantum Enterprises",
+        "answer_format": "string",
+        "datagen_commands": [
+          "Delete ALL existing Opportunity records from the EspoCRM database.",
+          "Please create the following test data for the CRM:\n\n## Task: Account Total Revenue\n\n## Context\nCreate accounts and opportunities.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Account\",\n    \"name\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Project Management Tool\",\n    \"amount\": 8116163,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Supply Chain Optimization\",\n    \"amount\": 4833849,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Load Balancing Solution\",\n    \"amount\": 8993021,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Workflow Automation Suite\",\n    \"amount\": 3805728,\n    \"stage\": \"Prospecting\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Database Migration Service\",\n    \"amount\": 2896086,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Quantum Enterprises - Infrastructure Modernization\",\n    \"amount\": 1742541,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Quantum Enterprises\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Edge Computing Deployment\",\n    \"amount\": 8597369,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Content Delivery Network\",\n    \"amount\": 2407231,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Vanguard Solutions - Chatbot Implementation\",\n    \"amount\": 9121718,\n    \"stage\": \"Negotiation/Review\",\n    \"link_to_account\": \"Vanguard Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Inventory Management Solution\",\n    \"amount\": 1208141,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Security Compliance Audit\",\n    \"amount\": 9751526,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Accounting Software Upgrade\",\n    \"amount\": 7832276,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Business Intelligence Dashboard\",\n    \"amount\": 3864533,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - CRM Customization Package\",\n    \"amount\": 791717,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Compliance Framework Setup\",\n    \"amount\": 1937684,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Stellar Systems - Performance Tuning Project\",\n    \"amount\": 4901511,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Stellar Systems\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - HR Management System\",\n    \"amount\": 4748450,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - Document Management System\",\n    \"amount\": 7351633,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Dynamo Corp - Consulting Engagement\",\n    \"amount\": 4304100,\n    \"stage\": \"Needs Analysis\",\n    \"link_to_account\": \"Dynamo Corp\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - DevOps Pipeline Implementation\",\n    \"amount\": 3828758,\n    \"stage\": \"Proposal/Price Quote\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Disaster Recovery Setup\",\n    \"amount\": 8404439,\n    \"stage\": \"Value Proposition\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Premium Support Contract\",\n    \"amount\": 7457591,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Video Conferencing Setup\",\n    \"amount\": 2108399,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Unified Communications Setup\",\n    \"amount\": 2773753,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Synapse Dynamics - Backup & Recovery Service\",\n    \"amount\": 2825566,\n    \"stage\": \"Closed Won\",\n    \"link_to_account\": \"Synapse Dynamics\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Digital Transformation Initiative\",\n    \"amount\": 8148657,\n    \"stage\": \"Qualification\",\n    \"link_to_account\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Training & Onboarding Program\",\n    \"amount\": 9981848,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Solutions\"\n  },\n  {\n    \"entity_type\": \"Opportunity\",\n    \"name\": \"Jasper Solutions - Data Warehouse Setup\",\n    \"amount\": 8384036,\n    \"stage\": \"Closed Lost\",\n    \"link_to_account\": \"Jasper Solutions\"\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+        ],
+        "artifact_ids": {
+          "espocrm": "f59a48e6-9d3c-4c59-8792-91175e9f1a14"
+        },
+        "verification_type": "exact",
+        "verification_config": {
+          "case_sensitive": false
+        },
+        "metadata": {
+          "seed": 404,
+          "params": {
+            "accounts": [
+              "Quantum Enterprises",
+              "Vanguard Solutions",
+              "Stellar Systems",
+              "Dynamo Corp",
+              "Synapse Dynamics",
+              "Jasper Solutions"
+            ],
+            "opportunities": [
+              {
+                "name": "Quantum Enterprises - Project Management Tool",
+                "account": "Quantum Enterprises",
+                "amount": 8116163,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Quantum Enterprises - Supply Chain Optimization",
+                "account": "Quantum Enterprises",
+                "amount": 4833849,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Quantum Enterprises - Load Balancing Solution",
+                "account": "Quantum Enterprises",
+                "amount": 8993021,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Quantum Enterprises - Workflow Automation Suite",
+                "account": "Quantum Enterprises",
+                "amount": 3805728,
+                "stage": "Prospecting"
+              },
+              {
+                "name": "Quantum Enterprises - Database Migration Service",
+                "account": "Quantum Enterprises",
+                "amount": 2896086,
+                "stage": "Negotiation/Review"
+              },
+              {
+                "name": "Quantum Enterprises - Infrastructure Modernization",
+                "account": "Quantum Enterprises",
+                "amount": 1742541,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Vanguard Solutions - Edge Computing Deployment",
+                "account": "Vanguard Solutions",
+                "amount": 8597369,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Vanguard Solutions - Content Delivery Network",
+                "account": "Vanguard Solutions",
+                "amount": 2407231,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Vanguard Solutions - Chatbot Implementation",
+                "account": "Vanguard Solutions",
+                "amount": 9121718,
+                "stage": "Negotiation/Review"
+              },
+              {
+                "name": "Stellar Systems - Inventory Management Solution",
+                "account": "Stellar Systems",
+                "amount": 1208141,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Stellar Systems - Security Compliance Audit",
+                "account": "Stellar Systems",
+                "amount": 9751526,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Stellar Systems - Accounting Software Upgrade",
+                "account": "Stellar Systems",
+                "amount": 7832276,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Stellar Systems - Business Intelligence Dashboard",
+                "account": "Stellar Systems",
+                "amount": 3864533,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Stellar Systems - CRM Customization Package",
+                "account": "Stellar Systems",
+                "amount": 791717,
+                "stage": "Needs Analysis"
+              },
+              {
+                "name": "Stellar Systems - Compliance Framework Setup",
+                "account": "Stellar Systems",
+                "amount": 1937684,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Stellar Systems - Performance Tuning Project",
+                "account": "Stellar Systems",
+                "amount": 4901511,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Dynamo Corp - HR Management System",
+                "account": "Dynamo Corp",
+                "amount": 4748450,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Dynamo Corp - Document Management System",
+                "account": "Dynamo Corp",
+                "amount": 7351633,
+                "stage": "Needs Analysis"
+              },
+              {
+                "name": "Dynamo Corp - Consulting Engagement",
+                "account": "Dynamo Corp",
+                "amount": 4304100,
+                "stage": "Needs Analysis"
+              },
+              {
+                "name": "Synapse Dynamics - DevOps Pipeline Implementation",
+                "account": "Synapse Dynamics",
+                "amount": 3828758,
+                "stage": "Proposal/Price Quote"
+              },
+              {
+                "name": "Synapse Dynamics - Disaster Recovery Setup",
+                "account": "Synapse Dynamics",
+                "amount": 8404439,
+                "stage": "Value Proposition"
+              },
+              {
+                "name": "Synapse Dynamics - Premium Support Contract",
+                "account": "Synapse Dynamics",
+                "amount": 7457591,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Synapse Dynamics - Video Conferencing Setup",
+                "account": "Synapse Dynamics",
+                "amount": 2108399,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Synapse Dynamics - Unified Communications Setup",
+                "account": "Synapse Dynamics",
+                "amount": 2773753,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Synapse Dynamics - Backup & Recovery Service",
+                "account": "Synapse Dynamics",
+                "amount": 2825566,
+                "stage": "Closed Won"
+              },
+              {
+                "name": "Jasper Solutions - Digital Transformation Initiative",
+                "account": "Jasper Solutions",
+                "amount": 8148657,
+                "stage": "Qualification"
+              },
+              {
+                "name": "Jasper Solutions - Training & Onboarding Program",
+                "account": "Jasper Solutions",
+                "amount": 9981848,
+                "stage": "Closed Lost"
+              },
+              {
+                "name": "Jasper Solutions - Data Warehouse Setup",
+                "account": "Jasper Solutions",
+                "amount": 8384036,
+                "stage": "Closed Lost"
+              }
+            ],
+            "target_account": "Quantum Enterprises",
+            "target_total": 30387388
+          }
+        }
+      },
+      "trials": [
+        {
+          "task_id": "espocrm_account_total_revenue_hard_000404",
+          "trial_index": 0,
+          "session_id": "0685c5b2-becb-4d87-b779-3c3b09f48323",
+          "agent_output": "Perfect! Now I can see all the opportunities. Let me compile a complete list by account. I'll organize all 28 opportunities by account:\n\n**Jasper Solutions:**\n1. Data Warehouse Se... - $8,384,036.00\n2. Digital Transformati... - $8,148,657.00\n3. Training & Onboard... - $9,981,848.00\n**Total: 3 opportunities = $26,514,541.00**\n\n**Quantum Enterprises:**\n1. Load Balancin... - $8,993,021.00\n2. Infrastructure ... - $1,742,541.00\n3. Database Migr... - $2,896,086.00\n4. Project Manag... - $8,116,163.00\n5. Supply Chain ... - $4,833,849.00\n6. Workflow Auto... - $3,805,728.00\n**Total: 6 opportunities = $30,387,388.00**\n\n**Stellar Systems:**\n1. Security Compliance... - $9,751,526.00\n2. Accounting Softwar... - $7,832,276.00\n3. Business Intelligenc... - $3,864,533.00\n4. Inventory Managem... - $1,208,141.00\n5. CRM Customization ... - $791,717.00\n6. Compliance Framew... - $1,937,684.00\n7. Performance Tuning ... - $4,901,511.00\n**Total: 7 opportunities = $30,287,388.00**\n\n**Vanguard Solutions:**\n1. Edge Computing... - $8,597,369.00\n2. Chatbot Implem... - $9,121,718.00\n3. Content Delivery... - $2,407,231.00\n**Total: 3 opportunities = $20,126,318.00**\n\n**Synapse Dynamics:**\n1. Disaster Recover... - $8,404,439.00\n2. Video Conferenc... - $2,108,399.00\n3. Unified Communi... - $2,773,753.00\n4. DevOps Pipeline ... - $3,828,758.00\n5. Backup & Recov... - $2,825,566.00\n6. Premium Suppor... - $7,457,591.00\n**Total: 6 opportunities = $27,398,506.00**\n\n**Dynamo Corp:**\n1. Consulting Engagement - $4,304,100.00\n2. Document Manageme... - $7,351,633.00\n3. HR Management Syst... - $4,748,450.00\n**Total: 3 opportunities = $16,404,183.00**\n\nNow, among accounts with at least 3 opportunities:\n- Jasper Solutions: $26,514,541.00 (3 opportunities)\n- Quantum Enterprises: $30,387,388.00 (6 opportunities) \u2713 **HIGHEST**\n- Stellar Systems: $30,287,388.00 (7 opportunities)\n- Vanguard Solutions: $20,126,318.00 (3 opportunities)\n- Synapse Dynamics: $27,398,506.00 (6 opportunities)\n- Dynamo Corp: $16,404,183.00 (3 opportunities)\n\nThe account with the highest total opportunity value among accounts that have at least 3 opportunities is **Quantum Enterprises** with $30,387,388.00.\n\nQuantum Enterprises",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 555.6019962919818,
+          "error": null
+        },
+        {
+          "task_id": "espocrm_account_total_revenue_hard_000404",
+          "trial_index": 1,
+          "session_id": "2fb8e1c6-1851-4fbf-8650-71c384dbfeaa",
+          "agent_output": "Perfect! I can see the \"Opportunities\" section shows \"No Data\" for Lumina Software Solutions. So this account has 0 opportunities. Based on my complete analysis, I have checked all the accounts that had opportunities in the system:\n\n**Summary of accounts with at least 3 opportunities:**\n\n1. **Jasper Solutions**: 3 opportunities - Total: $26,514,541.00\n2. **Stellar Systems**: 7 opportunities - Total: $30,287,388.00\n3. **Synapse Dynamics**: 6 opportunities - Total: $27,398,506.00\n4. **Dynamo Corp**: 3 opportunities - Total: $16,404,183.00\n5. **Quantum Enterprises**: 6 opportunities - Total: $30,387,388.00\n6. **Vanguard Solutions**: 3 opportunities - Total: $20,126,318.00\n\nThe account with the highest total opportunity value among accounts with at least 3 opportunities is **Quantum Enterprises** with $30,387,388.00.\n\nQuantum Enterprises",
+          "passed": true,
+          "status": "completed",
+          "duration_seconds": 393.19320258297375,
+          "error": null
+        }
+      ],
+      "num_trials": 2,
+      "num_passed": 2,
+      "pass_at_1": 1.0,
+      "pass_at_4": 1.0,
+      "pass_at_8": 1.0
+    }
+  ],
+  "summary": {
+    "total_tasks": 4,
+    "total_trials": 8,
+    "total_passed": 6,
+    "pass@1": 0.75,
+    "pass@4": 0.75,
+    "pass@8": 0.75,
+    "by_difficulty": {
+      "EXPERT": {
+        "count": 2,
+        "avg_pass@1": 0.5
+      },
+      "HARD": {
+        "count": 2,
+        "avg_pass@1": 1.0
+      }
+    },
+    "by_template": {
+      "cross_app_escalation_chain": {
+        "count": 1,
+        "avg_pass@1": 0.0
+      },
+      "cross_app_team_roster": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "espocrm_lead_conversion_count": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      },
+      "espocrm_account_total_revenue": {
+        "count": 1,
+        "avg_pass@1": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "task_id": "espocrm_contact_activity_summary_hard_000501",
+  "template_id": "espocrm_contact_activity_summary",
+  "difficulty": 3,
+  "difficulty_name": "HARD",
+  "simulators": [
+    "espocrm"
+  ],
+  "prompt": "You are using an EspoCRM application. Look at all contacts. Find Matthew Allen and count the total number of activities (meetings + calls) associated with them. Return ONLY the total number.",
+  "expected_answer": 8,
+  "answer_format": "number",
+  "datagen_commands": [
+    "Please create the following test data for the CRM:\n\n## Task: Contact Activity Summary\n\n## Context\nCreate contacts, meetings, and calls with links.\n\n## Required Records\nCreate these records with the exact field values and links specified:\n\n```json\n[\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Matthew\",\n    \"lastName\": \"Allen\",\n    \"emailAddress\": \"matthew.allen@futuretech.co\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Anna\",\n    \"lastName\": \"Anderson\",\n    \"emailAddress\": \"anna.anderson@futuretech.co\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Helen\",\n    \"lastName\": \"Scott\",\n    \"emailAddress\": \"helen.scott@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Jennifer\",\n    \"lastName\": \"Lee\",\n    \"emailAddress\": \"jennifer.lee@cloudnine.io\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Lisa\",\n    \"lastName\": \"Taylor\",\n    \"emailAddress\": \"lisa.taylor@techcorp.com\"\n  },\n  {\n    \"entity_type\": \"Contact\",\n    \"firstName\": \"Betty\",\n    \"lastName\": \"Garcia\",\n    \"emailAddress\": \"betty.garcia@futuretech.co\"\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Product Roadmap Discussion\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Sprint Retrospective\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Sales Pipeline Review\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Executive Briefing\",\n    \"link_to_contacts\": [\n      \"Anna Anderson\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Risk Assessment Workshop\",\n    \"link_to_contacts\": [\n      \"Helen Scott\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Compliance Review Meeting\",\n    \"link_to_contacts\": [\n      \"Jennifer Lee\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Customer Success Check-in\",\n    \"link_to_contacts\": [\n      \"Lisa Taylor\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Vendor Evaluation\",\n    \"link_to_contacts\": [\n      \"Lisa Taylor\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Client Onboarding Kickoff\",\n    \"link_to_contacts\": [\n      \"Betty Garcia\"\n    ]\n  },\n  {\n    \"entity_type\": \"Meeting\",\n    \"name\": \"Budget Planning Session\",\n    \"link_to_contacts\": [\n      \"Betty Garcia\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Matthew - 895\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Matthew - 218\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Matthew - 256\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Matthew - 611\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Matthew - 384\",\n    \"link_to_contacts\": [\n      \"Matthew Allen\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Anna - 913\",\n    \"link_to_contacts\": [\n      \"Anna Anderson\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Anna - 861\",\n    \"link_to_contacts\": [\n      \"Anna Anderson\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Jennifer - 485\",\n    \"link_to_contacts\": [\n      \"Jennifer Lee\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Lisa - 274\",\n    \"link_to_contacts\": [\n      \"Lisa Taylor\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Lisa - 526\",\n    \"link_to_contacts\": [\n      \"Lisa Taylor\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Betty - 178\",\n    \"link_to_contacts\": [\n      \"Betty Garcia\"\n    ]\n  },\n  {\n    \"entity_type\": \"Call\",\n    \"name\": \"Call with Betty - 739\",\n    \"link_to_contacts\": [\n      \"Betty Garcia\"\n    ]\n  }\n]\n```\n\nIMPORTANT:\n- Create ALL records listed above\n- Use the exact field values specified\n- Establish all links/relationships as specified\n- For 'notes' fields, create actual Note records attached to the entity"
+  ],
+  "artifact_ids": {
+    "espocrm": "ab58cdb0-5696-41fc-89a4-22e9c643c512"
+  },
+  "verification_type": "numeric_tolerance",
+  "verification_config": {
+    "tolerance": 0.01
+  },
+  "metadata": {
+    "seed": 501,
+    "params": {
+      "contacts": [
+        {
+          "first_name": "Matthew",
+          "last_name": "Allen",
+          "email": "matthew.allen@futuretech.co"
+        },
+        {
+          "first_name": "Anna",
+          "last_name": "Anderson",
+          "email": "anna.anderson@futuretech.co"
+        },
+        {
+          "first_name": "Helen",
+          "last_name": "Scott",
+          "email": "helen.scott@cloudnine.io"
+        },
+        {
+          "first_name": "Jennifer",
+          "last_name": "Lee",
+          "email": "jennifer.lee@cloudnine.io"
+        },
+        {
+          "first_name": "Lisa",
+          "last_name": "Taylor",
+          "email": "lisa.taylor@techcorp.com"
+        },
+        {
+          "first_name": "Betty",
+          "last_name": "Garcia",
+          "email": "betty.garcia@futuretech.co"
+        }
+      ],
+      "meetings": [
+        {
+          "name": "Product Roadmap Discussion",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Sprint Retrospective",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Sales Pipeline Review",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Executive Briefing",
+          "contact": "Anna Anderson"
+        },
+        {
+          "name": "Risk Assessment Workshop",
+          "contact": "Helen Scott"
+        },
+        {
+          "name": "Compliance Review Meeting",
+          "contact": "Jennifer Lee"
+        },
+        {
+          "name": "Customer Success Check-in",
+          "contact": "Lisa Taylor"
+        },
+        {
+          "name": "Vendor Evaluation",
+          "contact": "Lisa Taylor"
+        },
+        {
+          "name": "Client Onboarding Kickoff",
+          "contact": "Betty Garcia"
+        },
+        {
+          "name": "Budget Planning Session",
+          "contact": "Betty Garcia"
+        }
+      ],
+      "calls": [
+        {
+          "name": "Call with Matthew - 895",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Call with Matthew - 218",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Call with Matthew - 256",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Call with Matthew - 611",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Call with Matthew - 384",
+          "contact": "Matthew Allen"
+        },
+        {
+          "name": "Call with Anna - 913",
+          "contact": "Anna Anderson"
+        },
+        {
+          "name": "Call with Anna - 861",
+          "contact": "Anna Anderson"
+        },
+        {
+          "name": "Call with Jennifer - 485",
+          "contact": "Jennifer Lee"
+        },
+        {
+          "name": "Call with Lisa - 274",
+          "contact": "Lisa Taylor"
+        },
+        {
+          "name": "Call with Lisa - 526",
+          "contact": "Lisa Taylor"
+        },
+        {
+          "name": "Call with Betty - 178",
+          "contact": "Betty Garcia"
+        },
+        {
+          "name": "Call with Betty - 739",
+          "contact": "Betty Garcia"
+        }
+      ],
+      "target_contact": {
+        "first_name": "Matthew",
+        "last_name": "Allen",
+        "email": "matthew.allen@futuretech.co"
+      },
+      "expected_total": 8,
+      "expected_meetings": 3,
+      "expected_calls": 5
+    }
+  }
+}
